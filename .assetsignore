@@ -1,0 +1,7 @@
+# Files that should not be published as website assets.
+.git
+.gitignore
+.assetsignore
+README.md
+wrangler.jsonc
+downloads/

@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers static-assets deployment for the Backup Scheduler website.
+  "name": "backupscheduler-in",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "."
+  }
+}
