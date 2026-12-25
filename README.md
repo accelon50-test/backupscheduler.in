@@ -11,50 +11,55 @@ Static, self-contained site (no build step, no external fonts, scripts or CDNs).
 | `licensing.html` | Licensing model, editions, activation steps, FAQ and licence request form |
 | `styles.css` | Shared dark theme and responsive layout |
 | `app.js` | Mobile navigation, footer year, active link, licence request mailto |
-| `downloads/BackupScheduler_Setup.exe` | Installer served by the primary Download buttons |
-| `downloads/BackupScheduler_Setup.zip` | ZIP copy of the same installer plus `README.txt` |
+| GitHub Releases (`v5.23`) | `BackupScheduler_Setup.exe` and `BackupScheduler_Setup.zip` served by the download buttons and in-app updater |
 
 ## Download package
 
-The primary download is the Inno Setup installer
-`downloads/BackupScheduler_Setup.exe`. It installs to
-`C:\Program Files\Backup Scheduler`, creates a **Desktop icon** and a Start Menu
-shortcut, adds a "Backup Scheduler" entry in Apps & features, and offers to
-launch the app when setup finishes.
+The installer and ZIP are published as assets on
+[GitHub Releases](https://github.com/accelon50-test/backupscheduler.in/releases).
+The buttons in `index.html` use the stable `releases/latest/download/` URLs, so
+they keep working when a newer release replaces the assets. The installer
+installs to `C:\Program Files\Backup Scheduler`, creates a **Desktop icon** and
+a Start Menu shortcut, adds a "Backup Scheduler" entry in Apps & features, and
+offers to launch the app when setup finishes.
 
-`downloads/BackupScheduler_Setup.zip` contains the **same** installer at the top
-level (no subfolder), so the EXE inside the ZIP is byte-for-byte identical:
+`BackupScheduler_Setup.zip` contains the **same** installer at the top level
+(no subfolder), so the EXE inside the ZIP is byte-for-byte identical:
 
 ```
 BackupScheduler_Setup.exe
 README.txt
 ```
 
-The buttons in `index.html` (`Download free trial`, `Download installer`,
-`Download ZIP`, footer `Download`) point at these two files.
+Cloudflare Workers Static Assets limits each file to 25 MiB, so the 42–44 MB
+installers are kept out of the static deployment (`downloads/` is listed in
+`.gitignore` and `.assetsignore`) and hosted on GitHub Releases instead.
 
 When you rebuild the application, rebuild the installer and refresh both
-downloads:
+release assets:
 
 ```powershell
 # 1. rebuild the app EXE, then compile the installer
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" BackupScheduler_Setup.iss
 
-# 2. publish the installer and a ZIP that contains the same EXE
-Copy-Item .\BackupScheduler_Setup_5.23.exe `
-  website\downloads\BackupScheduler_Setup.exe -Force
-
-# The EXE inside the ZIP must use the published file name (no version suffix)
-$stage = Join-Path $env:TEMP "bs-zip"
+# 2. stage canonical asset names (no version suffix)
+$stage = Join-Path $env:TEMP "bs-release"
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
 Copy-Item .\BackupScheduler_Setup_5.23.exe "$stage\BackupScheduler_Setup.exe" -Force
 Copy-Item .\README.txt "$stage\README.txt" -Force
 Compress-Archive -Path "$stage\BackupScheduler_Setup.exe", "$stage\README.txt" `
-  -DestinationPath website\downloads\BackupScheduler_Setup.zip -Force
+  -DestinationPath "$stage\BackupScheduler_Setup.zip" -Force
 
-# 3. update the sizes and SHA-256 values shown on index.html
-Get-FileHash website\downloads\BackupScheduler_Setup.exe -Algorithm SHA256
-Get-FileHash website\downloads\BackupScheduler_Setup.zip -Algorithm SHA256
+# 3. create or refresh the GitHub release assets
+gh release create v5.23 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
+  --repo accelon50-test/backupscheduler.in --title "Backup Scheduler 5.23"
+# For an existing release:
+gh release upload v5.23 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
+  --repo accelon50-test/backupscheduler.in --clobber
+
+# 4. update the sizes and SHA-256 values shown on index.html and version.json
+Get-FileHash "$stage\BackupScheduler_Setup.exe" -Algorithm SHA256
+Get-FileHash "$stage\BackupScheduler_Setup.zip" -Algorithm SHA256
 ```
 
 Current installer: 42.1 MB, SHA-256
@@ -65,27 +70,31 @@ ZIP: 41.6 MB, SHA-256
 ## In-app updates
 
 `version.json` is the update manifest read by **Check for updates** in the app.
-It must be served from the same site as the installer:
+It is served with the website at `https://backupscheduler.in/version.json`:
 
 ```json
 {
   "version": "5.23",
-  "url": "downloads/BackupScheduler_Setup.exe",
+  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.23/BackupScheduler_Setup.exe",
   "sha256": "E3D281BA98791FCEFD72D16CFDBDDA304EA942FD2CC54D1B5F5DF473BBEA14F4",
   "size": 44123269,
-  "published": "2026-12-24",
+  "published": "2026-12-25",
   "notes": ["Backup Scheduler 5.23 is the current release."]
 }
 ```
 
 - `version` is compared numerically with the installed version.
-- `url` may be relative to `version.json` (shown above) or an absolute HTTPS URL.
+- `url` may be relative to `version.json` or an absolute HTTPS URL. The release
+  URL used above lets the installer download from GitHub Releases while the
+  manifest stays on `backupscheduler.in`.
 - `sha256` and `size` are mandatory; the app verifies both before starting setup.
 - `notes` is optional and is displayed on the License page when an update is available.
-- The default manifest URL is `https://www.example.com/version.json`. Change
-  `DEFAULT_UPDATE_URL` in `vaultis/addon/runtime.py` before building, set the
-  `BACKUP_SCHEDULER_UPDATE_URL` environment variable, or save a different URL
-  from **License → Software updates → Update source** as an administrator.
+- The production manifest URL is `https://backupscheduler.in/version.json`.
+  Set `DEFAULT_UPDATE_URL` in `vaultis/addon/runtime.py` to that URL before the
+  next app build, set the `BACKUP_SCHEDULER_UPDATE_URL` environment variable, or
+  save a different URL from **License → Software updates → Update source** as
+  an administrator. (The 5.23 binary was built before the domain was live and
+  still carries the example placeholder until the next build.)
 
 After publishing a new installer, update `version.json` in the same commit so
 clients see the new release. The update is downloaded to the Windows temp folder,
@@ -112,8 +121,9 @@ launch.
 
 ## Publish
 
-Copy the whole `website` folder — including `downloads/` — to any static host.
-Open `index.html` directly for a local preview, or serve it:
+Deploy the website source files to the static host. `downloads/` is not needed
+for the Cloudflare / GitHub deployment because the installers are served from
+GitHub Releases. Open `index.html` directly for a local preview, or serve it:
 
 ```bat
 cd website
@@ -138,7 +148,7 @@ Then browse to <http://127.0.0.1:8080/>.
 ```nginx
 server {
     listen 443 ssl;
-    server_name backup.example.com;
+    server_name backupscheduler.in www.backupscheduler.in;
     root /var/www/backup-scheduler;
     index index.html;
 
@@ -155,7 +165,7 @@ server {
 
 ```apache
 <VirtualHost *:443>
-    ServerName backup.example.com
+    ServerName backupscheduler.in
     DocumentRoot /var/www/backup-scheduler
     <Directory /var/www/backup-scheduler>
         Require all granted
@@ -164,13 +174,18 @@ server {
 </VirtualHost>
 ```
 
-### GitHub Pages / Cloudflare Pages
+### GitHub Pages / Cloudflare Workers
 
-- Push the `website` folder to a repository and enable Pages (root or `/docs`).
-- Keep the file under the host limits: GitHub rejects files over 100 MB and
-  recommends sites under 1 GB; the current 42.1 MB package is fine.
-- For larger installers, host the ZIP on object storage and change the three
-  download links in `index.html`.
+- Repository: <https://github.com/accelon50-test/backupscheduler.in> (`main` branch root).
+- GitHub Pages: <https://accelon50-test.github.io/backupscheduler.in/>.
+- Cloudflare Workers static assets: `wrangler.jsonc` sets `assets.directory` to
+  `.`; `.assetsignore` keeps `.git`, `README.md`, config files and `downloads/`
+  out of the deployment. Cloudflare limits each static asset to 25 MiB, so the
+  42–44 MB installer and ZIP are hosted on GitHub Releases instead.
+- Custom domain: `backupscheduler.in` (point DNS/CNAME to the chosen host and
+  enable HTTPS).
+- The download buttons use the stable `releases/latest/download/` URLs, and
+  `version.json` points its `url` at the matching `v5.23` release asset.
 
 ### Azure Static Web Apps / S3 + CloudFront
 
@@ -181,20 +196,21 @@ server {
 
 ## Before going live
 
-1. Replace the placeholder addresses:
-   - `sales@yourcompany.com`
-   - `support@yourcompany.com`
-   in `index.html`, `about.html` and `licensing.html`.
-2. Replace the publisher/company name in the footer if needed.
-3. Update the version, size and SHA-256 in the download section after each build.
-4. Check the edition table on `licensing.html` if your licence levels change.
-5. The request form only builds a `mailto:` link — it does not post to a server.
+1. Verify the domain mailboxes and DNS authentication for
+   `sales@backupscheduler.in` and `support@backupscheduler.in` (MX, SPF, DKIM, DMARC).
+2. Canonical URLs and footer links point at `https://backupscheduler.in/`.
+3. Plans on `index.html` and `licensing.html`: Standard ₹999, Enterprise
+   ₹1,999 (INR), Enterprise Pro on request.
+4. Update the versions, sizes and SHA-256 values in `index.html`, `version.json`
+   and the GitHub release assets after each app build.
+5. Check the edition table on `licensing.html` if your licence levels change.
+6. The request form only builds a `mailto:` link — it does not post to a server.
    If you want a hosted form, point it at your own endpoint and keep the same
    fields (Machine ID, edition, term, contact e-mail).
-6. Keep the licence key generator and private seed off the web server that hosts
+7. Keep the licence key generator and private seed off the web server that hosts
    this public site. See `../LICENCE_KEYGEN.md`.
-7. Serve the site over HTTPS; the download is an executable.
-8. Sign `BackupScheduler.exe` with your code-signing certificate before public
+8. Serve the site over HTTPS; the download is an executable.
+9. Sign `BackupScheduler.exe` with your code-signing certificate before public
    distribution, otherwise Windows SmartScreen may warn on the direct EXE
    download. Sign first, then rebuild the ZIP so both files match.
 

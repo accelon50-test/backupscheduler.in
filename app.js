@@ -74,7 +74,7 @@
         "Please issue a signed licence key for this machine."
       ].join("\r\n");
 
-      location.href = "mailto:sales@yourcompany.com"
+      location.href = "mailto:sales@backupscheduler.in"
         + "?subject=" + encodeURIComponent(subject)
         + "&body=" + encodeURIComponent(body);
     });
