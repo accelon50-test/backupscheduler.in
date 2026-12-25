@@ -216,6 +216,9 @@
             <label class="tiny muted" for="term">Term</label>
             <select id="term" name="term"
               style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
+              <option value="30" selected>1 month</option>
+              <option value="90">3 months</option>
+              <option value="180">6 months</option>
               <option value="365">1 year</option>
               <option value="730">2 years</option>
               <option value="1095">3 years</option>
@@ -225,8 +228,8 @@
             <input id="contact-name" name="contact_name" type="text" required autocomplete="name" maxlength="80" placeholder="Your full name"
               style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
 
-            <label class="tiny muted" for="phone">Phone number</label>
-            <input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+91 98765 43210"
+            <label class="tiny muted" for="phone">Phone number <span style="color:var(--danger)">(required)</span></label>
+            <input id="phone" name="phone" type="tel" required aria-required="true" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+91 98765 43210"
               style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
 
             <label class="tiny muted" for="email">Your e-mail</label>
