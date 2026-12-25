@@ -54,6 +54,8 @@
       var mid = form.machine_id.value.trim().toUpperCase();
       var edition = form.edition.value;
       var term = form.term.options[form.term.selectedIndex].text;
+      var fullName = form.elements.contact_name.value.trim().replace(/\s+/g, " ");
+      var phone = form.elements.phone.value.trim();
       var email = form.email.value.trim();
 
       if (!/^[0-9A-F]{4}(-?[0-9A-F]{4}){3}$/.test(mid)) {
@@ -64,14 +66,33 @@
       }
       form.machine_id.setCustomValidity("");
 
+      if (fullName.length < 2) {
+        form.elements.contact_name.focus();
+        form.elements.contact_name.setCustomValidity("Enter your name so our sales team knows who to contact.");
+        form.elements.contact_name.reportValidity();
+        return;
+      }
+      form.elements.contact_name.setCustomValidity("");
+
+      var digits = phone.replace(/\D/g, "");
+      if (!/^[0-9+()\-.\s]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
+        form.elements.phone.focus();
+        form.elements.phone.setCustomValidity("Enter a valid phone number with 7 to 15 digits.");
+        form.elements.phone.reportValidity();
+        return;
+      }
+      form.elements.phone.setCustomValidity("");
+
       var subject = "Backup Scheduler licence request — " + edition;
       var body = [
         "Machine ID: " + mid,
         "Edition: " + edition,
         "Term: " + term,
+        "Name: " + fullName,
+        "Phone: " + phone,
         "Contact e-mail: " + email,
         "",
-        "Please issue a signed licence key for this machine."
+        "Please contact me about a signed licence key for this machine."
       ].join("\r\n");
 
       location.href = "mailto:sales@backupscheduler.in"
@@ -79,8 +100,10 @@
         + "&body=" + encodeURIComponent(body);
     });
 
-    form.machine_id.addEventListener("input", function () {
-      form.machine_id.setCustomValidity("");
+    ["machine_id", "contact_name", "phone"].forEach(function (fieldName) {
+      form.elements[fieldName].addEventListener("input", function () {
+        form.elements[fieldName].setCustomValidity("");
+      });
     });
   }
 })();

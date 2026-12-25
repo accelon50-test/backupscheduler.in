@@ -178,10 +178,12 @@ server {
 
 - Repository: <https://github.com/accelon50-test/backupscheduler.in> (`main` branch root).
 - GitHub Pages: <https://accelon50-test.github.io/backupscheduler.in/>.
-- Cloudflare Workers static assets: `wrangler.jsonc` sets `assets.directory` to
-  `.`; `.assetsignore` keeps `.git`, `README.md`, config files and `downloads/`
-  out of the deployment. Cloudflare limits each static asset to 25 MiB, so the
-  42–44 MB installer and ZIP are hosted on GitHub Releases instead.
+- Cloudflare Workers: <https://backupscheduler-in.accelon50.workers.dev/>.
+  `wrangler.jsonc` sets `assets.directory` to `.`, keeps the `workers.dev`
+  route enabled and disables preview URLs. `.assetsignore` keeps `.git`,
+  `.wrangler/`, `README.md`, config files and `downloads/` out of the
+  deployment. Cloudflare limits each static asset to 25 MiB, so the 42–44 MB
+  installer and ZIP are hosted on GitHub Releases instead.
 - Custom domain: `backupscheduler.in` (point DNS/CNAME to the chosen host and
   enable HTTPS).
 - The download buttons use the stable `releases/latest/download/` URLs, and
@@ -206,7 +208,7 @@ server {
 5. Check the edition table on `licensing.html` if your licence levels change.
 6. The request form only builds a `mailto:` link — it does not post to a server.
    If you want a hosted form, point it at your own endpoint and keep the same
-   fields (Machine ID, edition, term, contact e-mail).
+   fields (Machine ID, edition, term, contact name, phone, contact e-mail).
 7. Keep the licence key generator and private seed off the web server that hosts
    this public site. See `../LICENCE_KEYGEN.md`.
 8. Serve the site over HTTPS; the download is an executable.

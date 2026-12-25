@@ -2,6 +2,7 @@
 .git
 .gitignore
 .assetsignore
+.wrangler/
 README.md
 wrangler.jsonc
 downloads/

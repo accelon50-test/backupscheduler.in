@@ -2,6 +2,9 @@
   // Cloudflare Workers static-assets deployment for the Backup Scheduler website.
   "name": "backupscheduler-in",
   "compatibility_date": "2026-12-25",
+  // Keep the public workers.dev URL and skip per-deployment preview URLs.
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "directory": "."
   }

@@ -194,9 +194,9 @@
           <div>
             <span class="eyebrow">Request a licence</span>
             <h2 style="margin:14px 0 12px">Send us your Machine ID</h2>
-            <p style="margin:0 0 18px">Open <strong>Settings → License</strong> in the app, copy the Machine ID and tell us the edition and term you need. We reply with a signed key file.</p>
+            <p style="margin:0 0 18px">Open <strong>Settings → License</strong> in the app, copy the Machine ID and tell us the edition and term you need. Add your name, phone number and e-mail so our sales team can reply with your signed key file.</p>
             <div class="check-list">
-              <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>No account required</strong><small>We only need the Machine ID, edition and term.</small></div></div>
+              <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>No account required</strong><small>We only need the Machine ID, edition, term and your contact details.</small></div></div>
               <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>Typical turnaround</strong><small>One business day for standard editions.</small></div></div>
             </div>
           </div>
@@ -221,8 +221,16 @@
               <option value="1095">3 years</option>
             </select>
 
+            <label class="tiny muted" for="contact-name">Your name</label>
+            <input id="contact-name" name="contact_name" type="text" required autocomplete="name" maxlength="80" placeholder="Your full name"
+              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
+
+            <label class="tiny muted" for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+91 98765 43210"
+              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
+
             <label class="tiny muted" for="email">Your e-mail</label>
-            <input id="email" name="email" type="email" required placeholder="you@company.com"
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@company.com"
               style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
 
             <button class="btn btn-primary" type="submit" style="margin-top:4px">Create request e-mail</button>
