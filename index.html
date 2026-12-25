@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backup Scheduler — Reliable backups for every workload</title>
+  <meta name="description" content="Backup Scheduler protects files, Hyper-V virtual machines and SQL Server databases with scheduled backups to local, NAS, AWS S3 and Azure Blob storage.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.4v5.2c0 4.3 3.1 8.1 7.5 9.4 4.4-1.3 7.5-5.1 7.5-9.4V6.4L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/></svg>
+        </span>
+        <span>Backup Scheduler<small>Data protection</small></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#storage">Storage</a>
+        <a href="index.html#editions">Editions</a>
+        <a href="licensing.html">Licensing</a>
+        <a href="about.html">About us</a>
+        <a href="index.html#download">Download</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="licensing.html#request">Get a licence</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Windows backup &amp; recovery</span>
+          <h1>Backups that <em>verify themselves.</em></h1>
+          <p class="hero-lead">
+            One console for files, Hyper-V virtual machines and SQL Server databases.
+            Schedule, run and verify every backup to local disks, authenticated NAS shares,
+            AWS S3 or Azure Blob — and see exactly what happened, every time.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="downloads/BackupScheduler_Setup.exe" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M5 18.5h14"/></svg>
+              Download free trial
+            </a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <p class="hero-note"><strong>15-day evaluation</strong> · starts on first launch · no licence key or account required</p>
+        </div>
+
+        <div class="mock" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i><span>Backup Scheduler — console</span></div>
+          <div class="mock-body">
+            <div class="mock-side">
+              <b>WORKSPACE</b>
+              <a class="on">Overview</a>
+              <a>Backup Jobs</a>
+              <a>Run History</a>
+              <a>Storage</a>
+              <a>Activity Logs</a>
+              <a>Notifications</a>
+              <a>License</a>
+            </div>
+            <div class="mock-main">
+              <div class="mock-stats">
+                <div class="mock-stat"><small>Jobs</small><strong>12</strong></div>
+                <div class="mock-stat"><small>Success</small><strong>98.6%</strong></div>
+                <div class="mock-stat"><small>Protected</small><strong>4.2 TB</strong></div>
+              </div>
+              <div class="mock-chart">
+                <svg viewBox="0 0 300 60" preserveAspectRatio="none">
+                  <polyline points="0,46 30,40 60,44 90,28 120,33 150,20 180,24 210,12 240,17 270,8 300,11"
+                    fill="none" stroke="#2b7fff" stroke-width="2"/>
+                  <polyline points="0,46 30,40 60,44 90,28 120,33 150,20 180,24 210,12 240,17 270,8 300,11 300,60 0,60"
+                    fill="rgba(43,127,255,.12)" stroke="none"/>
+                </svg>
+              </div>
+              <div class="mock-rows">
+                <div class="mock-row"><i></i><span>Files · Finance share</span><em class="ok">Success</em></div>
+                <div class="mock-row"><i></i><span>Hyper-V · SQL-PROD-01</span><em class="ok">Success</em></div>
+                <div class="mock-row"><i class="warn"></i><span>SQL · ERP database</span><em>Running</em></div>
+                <div class="mock-row"><i></i><span>Files · Design archive → S3</span><em class="ok">Success</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- platform strip -->
+  <section class="section" style="padding:28px 0">
+    <div class="wrap">
+      <div class="grid grid-4" style="align-items:center;text-align:center">
+        <div class="tiny muted"><strong style="color:var(--text-2)">Windows Server</strong><br>2016 · 2019 · 2022 · 2025</div>
+        <div class="tiny muted"><strong style="color:var(--text-2)">Microsoft Hyper-V</strong><br>Host-level VM backup</div>
+        <div class="tiny muted"><strong style="color:var(--text-2)">SQL Server</strong><br>Full database backups</div>
+        <div class="tiny muted"><strong style="color:var(--text-2)">Cloud &amp; NAS</strong><br>SMB · AWS S3 · Azure Blob</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- download -->
+  <section class="section" id="download" style="padding-top:10px">
+    <div class="wrap">
+      <div class="callout" style="flex-wrap:wrap;gap:24px;align-items:center">
+        <span class="ico green" style="width:46px;height:46px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.4-4.4M12 15l-4.4-4.4"/><path d="M4.5 19.5h15"/><path d="M7 6.5 12 3l5 3.5"/></svg>
+        </span>
+        <div style="flex:1 1 380px;min-width:280px">
+          <h3 style="font-size:18px;margin-bottom:6px">Download Backup Scheduler 5.23</h3>
+          <p style="margin:0">Windows installer (64-bit). Installs to <strong>C:\Program Files\Backup Scheduler</strong>, adds a <strong>Desktop icon</strong> and a Start Menu shortcut, and registers in Apps &amp; features. On Windows Server 2016 / 2019, setup installs the Microsoft Edge WebView2 Runtime automatically when needed (internet connection required during setup). The ZIP contains the <strong>same setup EXE</strong> plus a README. The <strong>15-day evaluation starts the first time you launch the app</strong> — no account, no licence key, no internet connection required.</p>
+          <div class="hero-actions" style="margin-top:16px">
+            <a class="btn btn-primary" href="downloads/BackupScheduler_Setup.exe" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M5 18.5h14"/></svg>
+              Download installer (.exe, 42.1 MB)
+            </a>
+            <a class="btn btn-ghost" href="downloads/BackupScheduler_Setup.zip" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M5 18.5h14"/></svg>
+              Download ZIP (41.6 MB)
+            </a>
+          </div>
+          <p class="tiny muted" style="margin:12px 0 0">Installer SHA-256 <code style="word-break:break-all">E3D281BA98791FCEFD72D16CFDBDDA304EA942FD2CC54D1B5F5DF473BBEA14F4</code></p>
+          <p class="tiny muted" style="margin:4px 0 0">ZIP SHA-256 <code style="word-break:break-all">BF9B981A7FBD8494416FF0125E667978E3ABC74D4640EA5A164DCF0DC197A772</code> · Need a key? <a href="licensing.html#request">Request a licence</a></p>
+        </div>
+        <div style="flex:0 1 320px;min-width:260px">
+          <div class="check-list" style="margin-top:0">
+            <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>Windows 10/11 · Server 2016–2025</strong><small>64-bit, 4 GB RAM, administrator rights to install</small></div></div>
+            <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>Install in under a minute</strong><small>Run the setup wizard, then sign in with admin / admin</small></div></div>
+            <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>Activate whenever you are ready</strong><small>Load a signed key file offline; evaluation keeps working for 15 days</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- features -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Everything in one console</span>
+        <h2>Protect every workload, not just files</h2>
+        <p>Backup Scheduler keeps the proven Windows copy engine and adds the visibility, storage options and controls a modern IT team expects.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="11.5" rx="2.2"/><path d="M9 8.5V6.2c0-.9.7-1.7 1.7-1.7h2.6c1 0 1.7.8 1.7 1.7v2.3"/><path d="M9.5 13h5"/></svg>
+          </span>
+          <h3>Files &amp; folders</h3>
+          <p>Full or incremental copies with mirror and ZIP options, retention and per-job schedules.</p>
+          <ul><li>Robocopy-based engine</li><li>Include / exclude rules</li><li>Run now or on schedule</li></ul>
+        </article>
+        <article class="card">
+          <span class="ico green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.8"/><rect x="3" y="14" width="18" height="6" rx="1.8"/><path d="M7 7h.1M7 17h.1M11 7h5M11 17h5"/></svg>
+          </span>
+          <h3>Hyper-V virtual machines</h3>
+          <p>Export running or stopped VMs to a repository without disrupting production workloads.</p>
+          <ul><li>Host-level protection</li><li>Multiple VMs per job</li><li>Consistent exports</li></ul>
+        </article>
+        <article class="card">
+          <span class="ico blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.6" rx="8.2" ry="3.1"/><path d="M3.8 5.6v6.2c0 1.7 3.7 3.1 8.2 3.1s8.2-1.4 8.2-3.1V5.6"/><path d="M3.8 11.8v6.2c0 1.7 3.7 3.1 8.2 3.1s8.2-1.4 8.2-3.1v-6.2"/></svg>
+          </span>
+          <h3>SQL Server databases</h3>
+          <p>Back up all non-system databases or selected databases with optional SQL authentication, run-as account and retention.</p>
+          <ul><li>All non-system or selected databases</li><li>Online-only, per-DB subfolders, Copy Only, verify</li><li>Shared local temporary folder, encrypted credentials</li></ul>
+        </article>
+        <article class="card">
+          <span class="ico amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.7"/><path d="M12 7.2V12l3.3 2"/></svg>
+          </span>
+          <h3>Scheduling that fits</h3>
+          <p>Interval or weekly schedules, separate full-backup days, pause/resume and next-run previews.</p>
+          <ul><li>Per-job schedules</li><li>Full backup cadence</li><li>Manual runs anytime</li></ul>
+        </article>
+        <article class="card">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7.5 14 3.2-3.4 2.7 2.4 4.6-5"/></svg>
+          </span>
+          <h3>Run history &amp; verification</h3>
+          <p>Every execution records duration, data written, file count, trigger and the exact result.</p>
+          <ul><li>Success / failure detail</li><li>Retry failed runs</li><li>Searchable history</li></ul>
+        </article>
+        <article class="card">
+          <span class="ico green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.2a6 6 0 1 0-12 0c0 5-2 6.3-2 6.3h16s-2-1.3-2-6.3Z"/><path d="M10.2 19.2a2 2 0 0 0 3.6 0"/></svg>
+          </span>
+          <h3>Alerts that reach people</h3>
+          <p>Route start, success and failure notifications to email (SMTP) and WhatsApp Cloud API.</p>
+          <ul><li>Event-based routing</li><li>Delivery log</li><li>Test send</li></ul>
+        </article>
+        <article class="card">
+          <span class="ico amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h16v11H4z"/><path d="M3 4.5h18v4H3z"/><path d="M9.5 13.5h5"/><path d="M12 16.5v-4M10.2 14.3 12 16.1l1.8-1.8"/></svg>
+          </span>
+          <h3>Settings backup &amp; restore</h3>
+          <p>Export jobs, schedules, storage and alert settings to a file, then restore them after a reinstall.</p>
+          <ul><li>Portable JSON backup</li><li>Optional credentials</li><li>Restore on another PC</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- storage -->
+  <section class="section" id="storage">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Storage targets</span>
+        <h2>Local, NAS or cloud — with real credentials</h2>
+        <p>Add a destination once, test it, attach it to jobs and reuse it. NAS passwords and cloud secret keys are encrypted with Windows DPAPI on the machine.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card storage-card">
+          <span class="tag">LOCAL</span>
+          <h3>Local &amp; network folders</h3>
+          <p>Fast repositories on a local disk, USB drive or mapped share. Capacity and free space appear on the card.</p>
+        </article>
+        <article class="card storage-card">
+          <span class="tag nas">NAS / SMB</span>
+          <h3>Authenticated NAS shares</h3>
+          <p>UNC path, username, domain and password. The console authenticates with <code>net use</code> before each backup and leaves your sessions alone.</p>
+        </article>
+        <article class="card storage-card">
+          <span class="tag aws">AWS S3</span>
+          <h3>AWS S3 buckets</h3>
+          <p>Bucket, region, access key ID and secret key, optional prefix and S3-compatible endpoint. Signed uploads, no extra SDK.</p>
+        </article>
+        <article class="card storage-card">
+          <span class="tag azure">AZURE</span>
+          <h3>Azure Blob containers</h3>
+          <p>Storage account, container and access key or SAS token, optional prefix and endpoint. Uploads use the Azure REST API.</p>
+        </article>
+      </div>
+
+      <div class="split mt-40">
+        <div>
+          <span class="eyebrow">Activity logs</span>
+          <h2 style="font-size:30px;margin:12px 0 14px">Know who changed what</h2>
+          <p class="muted">Sign-ins, job edits, storage changes, backup starts and finishes — every action is recorded with the user, time and outcome. Administrators can clear the log; read-only users can only read it.</p>
+          <div class="check-list">
+            <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>Searchable audit trail</strong><small>Filter by user, action or detail.</small></div></div>
+            <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>Role-aware</strong><small>Administrators change data; read-only accounts inspect it.</small></div></div>
+            <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>Cloud upload events</strong><small>See which target received which job and when.</small></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="log-list">
+            <div class="log-row"><time>10:49 AM</time><span>Storage added · AWS backups (s3://company-backups)</span><b>Success</b></div>
+            <div class="log-row"><time>10:46 AM</time><span>Backup succeeded · Finance share</span><b>Success</b></div>
+            <div class="log-row"><time>10:45 AM</time><span>NAS authentication · \\NAS01\Backups</span><b class="info">Info</b></div>
+            <div class="log-row"><time>10:44 AM</time><span>Job updated · SQL ERP database</span><b class="info">Info</b></div>
+            <div class="log-row"><time>10:40 AM</time><span>Signed in · admin</span><b>Success</b></div>
+            <div class="log-row"><time>09:58 AM</time><span>Backup failed · Design archive (path offline)</span><b class="warn">Warning</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- how -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">How it works</span>
+          <h2 style="font-size:32px;margin:12px 0 14px">From install to first verified backup</h2>
+          <p class="muted">A local console runs on the Windows machine you protect. It opens in Chrome as an app window and never exposes a public port.</p>
+          <div class="steps mt-24">
+            <div class="step"><div><h3>Install and sign in</h3><p>Run the installer, open the console, sign in with the administrator account and change the password.</p></div></div>
+            <div class="step"><div><h3>Add storage</h3><p>Choose local, NAS, AWS or Azure, enter the credentials and use <em>Test connection</em> before attaching it.</p></div></div>
+            <div class="step"><div><h3>Create a job</h3><p>Pick the workload, source, destination and schedule. Hyper-V and SQL jobs ask for the host or instance details.</p></div></div>
+            <div class="step"><div><h3>Run and verify</h3><p>Run once, then check Run History and Activity Logs. Alerts can notify you on success or failure.</p></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="callout">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10.5" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span>
+            <div>
+              <h3>Offline, machine-bound licensing</h3>
+              <p>The app verifies a signed key locally — no licence server has to stay online. Each key is bound to one Machine ID and an expiry date.</p>
+            </div>
+          </div>
+          <div class="callout mt-24">
+            <span class="ico" style="color:#8ef0cd;background:var(--success-soft);border-color:rgba(47,211,154,.22)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.4v5.2c0 4.3 3.1 8.1 7.5 9.4 4.4-1.3 7.5-5.1 7.5-9.4V6.4L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/></svg></span>
+            <div>
+              <h3>Your data stays yours</h3>
+              <p>Backups go directly to the storage you choose. The console has no telemetry and does not route backup data through us.</p>
+            </div>
+          </div>
+          <div class="callout mt-24">
+            <span class="ico" style="color:#ffd28a;background:rgba(242,169,59,.12);border-color:rgba(242,169,59,.22)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg></span>
+            <div>
+              <h3>Runs on the machine you protect</h3>
+              <p>No agent cloud, no inbound firewall rule. The console binds to <code>127.0.0.1</code> and opens Chrome locally.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- editions -->
+  <section class="section" id="editions">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Editions</span>
+        <h2>Start with evaluation, scale when you need</h2>
+        <p>Every edition includes the full engine. Editions differ in licensed capacity for jobs and protected data.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card plan">
+          <span class="name">Evaluation</span>
+          <div class="price">Free <small>/ 15 days</small></div>
+          <p class="sub">Try every feature on one machine.</p>
+          <ul><li>All backup types</li><li>All storage targets</li><li>Activity logs</li><li>Email &amp; WhatsApp alerts</li></ul>
+          <a class="btn btn-ghost" href="licensing.html">How it works</a>
+        </article>
+        <article class="card plan">
+          <span class="name">Standard</span>
+          <div class="price">Contact <small>us</small></div>
+          <p class="sub">For small teams and single servers.</p>
+          <ul><li>Up to 50 jobs</li><li>Up to 10 TB protected</li><li>1 Machine ID</li><li>Email support</li></ul>
+          <a class="btn btn-ghost" href="licensing.html#request">Request a quote</a>
+        </article>
+        <article class="card plan featured">
+          <span class="badge">MOST POPULAR</span>
+          <span class="name">Enterprise</span>
+          <div class="price">Contact <small>us</small></div>
+          <p class="sub">For production estates and multiple workloads.</p>
+          <ul><li>Up to 250 jobs</li><li>Up to 50 TB protected</li><li>1 Machine ID</li><li>Priority support</li></ul>
+          <a class="btn btn-primary" href="licensing.html#request">Request a quote</a>
+        </article>
+        <article class="card plan">
+          <span class="name">Enterprise Plus</span>
+          <div class="price">Contact <small>us</small></div>
+          <p class="sub">For larger deployments and procurement.</p>
+          <ul><li>Up to 250 jobs</li><li>Up to 50 TB protected</li><li>Volume terms</li><li>Priority support</li></ul>
+          <a class="btn btn-ghost" href="licensing.html#request">Talk to sales</a>
+        </article>
+      </div>
+      <p class="tiny muted mt-24" style="text-align:center">Editions shown match the licence levels carried by the signed key. Prices and terms are provided on request.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="border-bottom:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Ready to see your backups clearly?</h2>
+        <p>Install the console, add your first storage target and run a verified backup in minutes.</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-primary" href="downloads/BackupScheduler_Setup.exe" download>Download free trial</a>
+          <a class="btn btn-ghost" href="licensing.html#request">Request a licence</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.4v5.2c0 4.3 3.1 8.1 7.5 9.4 4.4-1.3 7.5-5.1 7.5-9.4V6.4L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/></svg>
+          </span>
+          <span>Backup Scheduler<small>Data protection</small></span>
+        </a>
+        <p>Reliable, verifiable backups for Windows files, Hyper-V and SQL Server — on-premises or in the cloud.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#storage">Storage targets</a>
+        <a href="index.html#editions">Editions</a>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#download">Download</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About us</a>
+        <a href="about.html#contact">Contact</a>
+        <a href="licensing.html">Licensing</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="licensing.html#faq">Licence FAQ</a>
+        <a href="licensing.html#activate">Activate a key</a>
+        <a href="mailto:support@yourcompany.com">support@yourcompany.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Backup Scheduler. All rights reserved.</span>
+      <span>Windows Server · Hyper-V · SQL Server · SMB · AWS S3 · Azure Blob</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
+
+
+

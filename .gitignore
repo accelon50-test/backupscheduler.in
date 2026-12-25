@@ -1,0 +1,7 @@
+# Installer downloads are large binary releases and are published separately.
+downloads/
+
+# Local OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp

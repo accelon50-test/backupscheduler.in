@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Licensing — Backup Scheduler</title>
+  <meta name="description" content="How Backup Scheduler licensing works: offline signed keys bound to a Machine ID, editions, activation steps and frequently asked questions.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.4v5.2c0 4.3 3.1 8.1 7.5 9.4 4.4-1.3 7.5-5.1 7.5-9.4V6.4L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/></svg>
+        </span>
+        <span>Backup Scheduler<small>Data protection</small></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#storage">Storage</a>
+        <a href="index.html#editions">Editions</a>
+        <a class="active" href="licensing.html">Licensing</a>
+        <a href="about.html">About us</a>
+        <a href="index.html#download">Download</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="#request">Get a licence</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about-hero">
+    <div class="wrap">
+      <span class="eyebrow">Licensing</span>
+      <h1>A signed key, checked offline.</h1>
+      <p>
+        Backup Scheduler does not call home. Your licence is a short text key that contains the
+        Machine ID, the edition and the expiry date, signed with an Ed25519 private key that only
+        the vendor holds. The application ships with the matching public key and verifies the
+        signature locally.
+      </p>
+      <p style="margin-top:14px">
+        That means activation works on an isolated server with no internet access, and renewals do
+        not require an open port or a hosted licence service.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">The model</span>
+          <h2 style="font-size:32px;margin:12px 0 14px">How the key works</h2>
+          <div class="steps mt-24">
+            <div class="step"><div><h3>The app shows a Machine ID</h3><p>Settings → License displays a 16-character ID derived from the machine. It is stable for that installation.</p></div></div>
+            <div class="step"><div><h3>You send us the ID</h3><p>Tell us the Machine ID, the edition and the term you need. Nothing else about your server is required.</p></div></div>
+            <div class="step"><div><h3>We sign a key</h3><p>The vendor tool builds the payload and signs it with the private key. You receive a <code>.txt</code> key file.</p></div></div>
+            <div class="step"><div><h3>The app verifies it locally</h3><p>Load the file or paste the key. The app checks the signature, the Machine ID and the expiry date — no network call.</p></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="mock" style="box-shadow:none">
+            <div class="mock-bar"><i></i><i></i><i></i><span>Settings → License</span></div>
+            <div style="padding:18px">
+              <div class="mock-stats" style="grid-template-columns:1fr 1fr">
+                <div class="mock-stat"><small>Machine ID</small><strong style="font-size:13px;letter-spacing:.06em">EFDB-3EA7-B5E6-2BCA</strong></div>
+                <div class="mock-stat"><small>Edition</small><strong style="font-size:15px">Enterprise</strong></div>
+              </div>
+              <div class="mock-rows" style="margin-top:12px">
+                <div class="mock-row" style="grid-template-columns:8px 1fr auto"><i></i><span>Licence state</span><em class="ok">Active</em></div>
+                <div class="mock-row" style="grid-template-columns:8px 1fr auto"><i></i><span>Expires</span><em class="ok">03 Nov 2027</em></div>
+                <div class="mock-row" style="grid-template-columns:8px 1fr auto"><i></i><span>Jobs limit</span><em class="ok">250</em></div>
+              </div>
+              <div style="margin-top:14px;display:grid;gap:8px">
+                <div style="border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-family:Consolas,monospace;font-size:10.5px;color:var(--muted);letter-spacing:.02em;line-height:1.7;word-break:break-all">
+                  JBSW-Y3DF-ONSW-G5DF-ONSW-G5DF-ONSW-G5DF-ONSW-G5DF-ONSW-G5DF-ONSW-G5DF-ONSW-G5DF-ONSW-G5DF-ONSW-G5DF-ONSW
+                </div>
+                <div class="tiny muted">The key file contains only the key — the app reads the whole file.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="editions">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Editions</span>
+        <h2>What each licence unlocks</h2>
+        <p>All editions use the same engine. The difference is the number of jobs and the protected data footprint.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Edition</th><th>Code</th><th>Backup jobs</th><th>Protected data</th><th>Support</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Evaluation</strong></td><td>—</td><td>—</td><td>—</td><td>15 days, community</td></tr>
+            <tr><td><strong>Standard</strong></td><td>1</td><td>50</td><td>10 TB</td><td>Email support</td></tr>
+            <tr><td><strong>Enterprise</strong></td><td>2</td><td>250</td><td>50 TB</td><td>Priority support</td></tr>
+            <tr><td><strong>Enterprise Plus</strong></td><td>3</td><td>250</td><td>50 TB</td><td>Priority + volume terms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tiny muted mt-24">The edition code is signed into the key and shown in the console. Job and data figures describe the licensed capacity for each edition.</p>
+    </div>
+  </section>
+
+  <section class="section" id="activate">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Activation</span>
+          <h2 style="font-size:32px;margin:12px 0 14px">Activate a key in the console</h2>
+          <div class="steps mt-24">
+            <div class="step"><div><h3>Open Settings → License</h3><p>Sign in as an administrator. The current state, Machine ID and expiry are shown on the page.</p></div></div>
+            <div class="step"><div><h3>Load the key file</h3><p>Choose <em>Load key file…</em> and pick the <code>.txt</code> we sent, or paste the key into the field.</p></div></div>
+            <div class="step"><div><h3>Activate</h3><p>The app validates the signature, the Machine ID and the expiry. On success the edition and limits update immediately.</p></div></div>
+          </div>
+          <div class="callout mt-24">
+            <span class="ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.7"/><path d="M12 16.5v-4.8M12 8.4v.1"/></svg>
+            </span>
+            <div>
+              <h3>Keep the key file</h3>
+              <p>Store the <code>.txt</code> with your other licence records. Re-activation after a reinstall uses the same key, provided the Machine ID has not changed.</p>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="font-size:15px;margin-bottom:10px">Common activation messages</h3>
+          <div class="log-list">
+            <div class="log-row" style="grid-template-columns:1fr"><span><strong style="color:var(--success)">Licence activated.</strong> Valid until 03 Nov 2027.</span></div>
+            <div class="log-row" style="grid-template-columns:1fr"><span><strong style="color:var(--danger)">This key belongs to a different machine.</strong> Request a key for the Machine ID shown in the app.</span></div>
+            <div class="log-row" style="grid-template-columns:1fr"><span><strong style="color:var(--danger)">The key signature is invalid.</strong> The key was mistyped or altered — use the original file.</span></div>
+            <div class="log-row" style="grid-template-columns:1fr"><span><strong style="color:var(--warning)">This key expired on …</strong> Renew with a new expiry date.</span></div>
+          </div>
+          <p class="tiny muted" style="margin-top:14px">Evaluation state, activation history and licence data are stored under <code>%ProgramData%\BackupScheduler</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Licensing questions</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Does the app need internet access to activate?</h3>
+          <p>No. The key is verified with a public key built into the application. No licence server, DNS lookup or outbound connection is involved.</p>
+        </article>
+        <article class="card">
+          <h3>What happens when the licence expires?</h3>
+          <p>Scheduled backups stop and the console shows the expired state. Existing backups, history and settings are preserved. Loading a renewed key resumes normal operation.</p>
+        </article>
+        <article class="card">
+          <h3>Can I move a licence to another server?</h3>
+          <p>A key is bound to one Machine ID. If you rebuild or replace the server, send us the new Machine ID and we issue a replacement key for the remaining term.</p>
+        </article>
+        <article class="card">
+          <h3>How is the Machine ID calculated?</h3>
+          <p>It is a stable 16-character identifier derived from the Windows installation and hardware, then stored in the app database. It is not a hardware serial and contains no personal data.</p>
+        </article>
+        <article class="card">
+          <h3>Do you collect backup metadata?</h3>
+          <p>No. The console has no telemetry. Backup data goes only to the storage targets you configure.</p>
+        </article>
+        <article class="card">
+          <h3>Can I run several servers?</h3>
+          <p>Yes. Each protected machine needs its own key and Machine ID. Volume and Enterprise Plus terms are available for larger estates.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="request" style="border-bottom:0">
+    <div class="wrap">
+      <div class="cta" style="text-align:left">
+        <div class="split" style="gap:36px;align-items:start">
+          <div>
+            <span class="eyebrow">Request a licence</span>
+            <h2 style="margin:14px 0 12px">Send us your Machine ID</h2>
+            <p style="margin:0 0 18px">Open <strong>Settings → License</strong> in the app, copy the Machine ID and tell us the edition and term you need. We reply with a signed key file.</p>
+            <div class="check-list">
+              <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>No account required</strong><small>We only need the Machine ID, edition and term.</small></div></div>
+              <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>Typical turnaround</strong><small>One business day for standard editions.</small></div></div>
+            </div>
+          </div>
+          <form id="licence-form" class="panel" style="display:grid;gap:12px">
+            <label class="tiny muted" for="mid">Machine ID</label>
+            <input id="mid" name="machine_id" required placeholder="XXXX-XXXX-XXXX-XXXX"
+              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px;font-family:Consolas,monospace;letter-spacing:.08em;text-transform:uppercase">
+
+            <label class="tiny muted" for="edition">Edition</label>
+            <select id="edition" name="edition"
+              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
+              <option>Standard</option>
+              <option selected>Enterprise</option>
+              <option>Enterprise Plus</option>
+            </select>
+
+            <label class="tiny muted" for="term">Term</label>
+            <select id="term" name="term"
+              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
+              <option value="365">1 year</option>
+              <option value="730">2 years</option>
+              <option value="1095">3 years</option>
+            </select>
+
+            <label class="tiny muted" for="email">Your e-mail</label>
+            <input id="email" name="email" type="email" required placeholder="you@company.com"
+              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
+
+            <button class="btn btn-primary" type="submit" style="margin-top:4px">Create request e-mail</button>
+            <p class="tiny muted" style="margin:0">This opens your mail client with the details filled in. Nothing is sent to a server from this page.</p>
+            <p class="tiny" style="margin:0;color:var(--muted)">Prefer e-mail? <a href="mailto:sales@yourcompany.com">sales@yourcompany.com</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.4v5.2c0 4.3 3.1 8.1 7.5 9.4 4.4-1.3 7.5-5.1 7.5-9.4V6.4L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/></svg>
+          </span>
+          <span>Backup Scheduler<small>Data protection</small></span>
+        </a>
+        <p>Reliable, verifiable backups for Windows files, Hyper-V and SQL Server — on-premises or in the cloud.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#storage">Storage targets</a>
+        <a href="index.html#editions">Editions</a>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#download">Download</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About us</a>
+        <a href="about.html#contact">Contact</a>
+        <a href="licensing.html">Licensing</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="licensing.html#faq">Licence FAQ</a>
+        <a href="licensing.html#activate">Activate a key</a>
+        <a href="mailto:support@yourcompany.com">support@yourcompany.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Backup Scheduler. All rights reserved.</span>
+      <span>Windows Server · Hyper-V · SQL Server · SMB · AWS S3 · Azure Blob</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

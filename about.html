@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About us — Backup Scheduler</title>
+  <meta name="description" content="Backup Scheduler is built by a small team of Windows infrastructure engineers who wanted backup software that is simple to run, honest about results and easy to audit.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.4v5.2c0 4.3 3.1 8.1 7.5 9.4 4.4-1.3 7.5-5.1 7.5-9.4V6.4L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/></svg>
+        </span>
+        <span>Backup Scheduler<small>Data protection</small></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#storage">Storage</a>
+        <a href="index.html#editions">Editions</a>
+        <a href="licensing.html">Licensing</a>
+        <a class="active" href="about.html">About us</a>
+        <a href="index.html#download">Download</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="licensing.html#request">Get a licence</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about-hero">
+    <div class="wrap">
+      <span class="eyebrow">About us</span>
+      <h1>Backup software should tell you the truth.</h1>
+      <p>
+        Backup Scheduler started inside a Windows infrastructure team. We managed file servers,
+        Hyper-V clusters and SQL Server instances, and we kept running into the same problem:
+        backup tools that looked impressive in a demo but were hard to schedule, hard to audit
+        and vague about whether a job actually succeeded.
+      </p>
+      <p style="margin-top:14px">
+        So we built the tool we wanted to use ourselves — a focused console that runs on the
+        machine you protect, copies data with a proven engine, writes to the storage you already
+        own, and records exactly what happened on every run.
+      </p>
+
+      <div class="stat-row">
+        <div class="stat"><strong>3</strong><span>Workload types: files, Hyper-V, SQL Server</span></div>
+        <div class="stat"><strong>4</strong><span>Storage targets: local, NAS, AWS S3, Azure Blob</span></div>
+        <div class="stat"><strong>0</strong><span>Inbound firewall rules or public ports</span></div>
+        <div class="stat"><strong>100%</strong><span>Offline licence verification</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Why we build it this way</span>
+          <h2 style="font-size:32px;margin:12px 0 14px">Small surface, clear results</h2>
+          <p class="muted">
+            We deliberately keep Backup Scheduler close to the operating system. There is no
+            always-on cloud service between you and your data, no agent to deploy to every server,
+            and no hidden upload path. The console binds to <code>127.0.0.1</code>, opens in Chrome
+            as an app window and drives the copy engine on the same machine.
+          </p>
+          <p class="muted" style="margin-top:12px">
+            That design makes backups easier to reason about: if the job ran, you can see the
+            files, the duration, the byte count and the destination. If it failed, you can see the
+            error and the log entry.
+          </p>
+          <div class="check-list">
+            <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>No lock-in</strong><small>Backups land as normal files on storage you control.</small></div></div>
+            <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>No telemetry</strong><small>The app does not report usage or backup metadata to us.</small></div></div>
+            <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>Predictable licensing</strong><small>One signed key per machine, verified offline.</small></div></div>
+          </div>
+        </div>
+        <div class="panel" style="padding:0;overflow:hidden">
+          <div class="mock" style="box-shadow:none;border:0;border-radius:0">
+            <div class="mock-bar"><i></i><i></i><i></i><span>Activity Logs — audit trail</span></div>
+            <div class="log-list" style="padding:16px">
+              <div class="log-row"><time>09:12 AM</time><span>Signed in · admin</span><b>Success</b></div>
+              <div class="log-row"><time>09:14 AM</time><span>Storage added · NAS01 (\\NAS01\Backups)</span><b>Success</b></div>
+              <div class="log-row"><time>09:20 AM</time><span>Job created · Finance files</span><b class="info">Info</b></div>
+              <div class="log-row"><time>02:00 AM</time><span>Backup started · Finance files</span><b class="info">Info</b></div>
+              <div class="log-row"><time>02:18 AM</time><span>Backup succeeded · 84,212 files · 412 GB</span><b>Success</b></div>
+              <div class="log-row"><time>02:31 AM</time><span>Backup failed · ERP database (login failed)</span><b class="warn">Warning</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What we stand for</span>
+        <h2>Three rules we do not break</h2>
+        <p>They shape every feature we add and every feature we refuse to add.</p>
+      </div>
+      <div class="values">
+        <article class="card">
+          <span class="ico green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.4v5.2c0 4.3 3.1 8.1 7.5 9.4 4.4-1.3 7.5-5.1 7.5-9.4V6.4L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/></svg>
+          </span>
+          <h3>Your data stays yours</h3>
+          <p>Backups go straight to the storage target you configure. Credentials are encrypted on the machine with Windows DPAPI and never leave it.</p>
+        </article>
+        <article class="card">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7.5 14 3.2-3.4 2.7 2.4 4.6-5"/></svg>
+          </span>
+          <h3>Evidence over adjectives</h3>
+          <p>Every run records the trigger, duration, byte count, file count and outcome. Activity Logs record who changed what and when.</p>
+        </article>
+        <article class="card">
+          <span class="ico amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10.5" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>
+          </span>
+          <h3>Licensing that respects you</h3>
+          <p>Keys are verified locally. You do not need to keep a licence server online, open a port, or let us into your network to renew.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The team</span>
+        <h2>Small team, close to the product</h2>
+        <p>We are engineers first. Support questions reach the people who write the code.</p>
+      </div>
+      <div class="team">
+        <article class="person">
+          <div class="avatar">VP</div>
+          <strong>Product &amp; engineering</strong>
+          <span>Backup engine, Windows integration, licensing</span>
+        </article>
+        <article class="person">
+          <div class="avatar">QA</div>
+          <strong>Quality &amp; testing</strong>
+          <span>Hyper-V and SQL scenarios, restore drills</span>
+        </article>
+        <article class="person">
+          <div class="avatar">CS</div>
+          <strong>Customer success</strong>
+          <span>Installation, storage configuration, renewals</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" style="border-bottom:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Contact</span>
+        <h2>Talk to us</h2>
+        <p>Questions about editions, a pilot, or a licence for a specific Machine ID — we answer directly.</p>
+      </div>
+      <div class="contact-grid">
+        <article class="card">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          </span>
+          <h3>Sales &amp; licensing</h3>
+          <p><a href="mailto:sales@yourcompany.com">sales@yourcompany.com</a></p>
+          <p class="tiny muted" style="margin-top:6px">Quotes, edition changes, volume terms.</p>
+        </article>
+        <article class="card">
+          <span class="ico green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5a8 8 0 1 1-3.2-6.4"/><path d="M8 12h.01M12 12h.01M16 12h.01"/><path d="M20 4v5h-5"/></svg>
+          </span>
+          <h3>Support</h3>
+          <p><a href="mailto:support@yourcompany.com">support@yourcompany.com</a></p>
+          <p class="tiny muted" style="margin-top:6px">Installation, backup failures, activation.</p>
+        </article>
+        <article class="card">
+          <span class="ico amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.7"/><path d="M12 7.2V12l3.3 2"/></svg>
+          </span>
+          <h3>Response times</h3>
+          <p>Monday to Friday, 09:00–18:00 (IST)</p>
+          <p class="tiny muted" style="margin-top:6px">Enterprise editions include priority support.</p>
+        </article>
+      </div>
+      <div class="callout mt-40">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <div>
+          <h3>Need a key now?</h3>
+          <p>Send us your Machine ID (Settings → License in the app) and the edition you need. We return a signed key file you can load directly into the console.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.4v5.2c0 4.3 3.1 8.1 7.5 9.4 4.4-1.3 7.5-5.1 7.5-9.4V6.4L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/></svg>
+          </span>
+          <span>Backup Scheduler<small>Data protection</small></span>
+        </a>
+        <p>Reliable, verifiable backups for Windows files, Hyper-V and SQL Server — on-premises or in the cloud.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#storage">Storage targets</a>
+        <a href="index.html#editions">Editions</a>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#download">Download</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About us</a>
+        <a href="about.html#contact">Contact</a>
+        <a href="licensing.html">Licensing</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="licensing.html#faq">Licence FAQ</a>
+        <a href="licensing.html#activate">Activate a key</a>
+        <a href="mailto:support@yourcompany.com">support@yourcompany.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Backup Scheduler. All rights reserved.</span>
+      <span>Windows Server · Hyper-V · SQL Server · SMB · AWS S3 · Azure Blob</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "version": "5.23",
+  "url": "downloads/BackupScheduler_Setup.exe",
+  "sha256": "E3D281BA98791FCEFD72D16CFDBDDA304EA942FD2CC54D1B5F5DF473BBEA14F4",
+  "size": 44123269,
+  "published": "2026-12-25",
+  "notes": [
+    "Hyper-V jobs can place snapshots in date-wise YYYY-MM-DD subfolders at every destination, with retention across all date folders.",
+    "Hyper-V jobs can copy completed snapshots to additional local, network/NAS or cloud destinations with their own saved credentials.",
+    "The login screen shows the default admin / admin hint only while the default password is still active.",
+    "Failed WhatsApp test alerts now explain the cause (such as an invalid Meta access token on 401) instead of displaying contradictory success wording.",
+    "Includes all 5.22 SQL Server options and improvements."
+  ]
+}
