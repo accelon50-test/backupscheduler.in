@@ -1,14 +1,14 @@
 {
-  "version": "5.23",
-  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.23/BackupScheduler_Setup.exe",
-  "sha256": "E3D281BA98791FCEFD72D16CFDBDDA304EA942FD2CC54D1B5F5DF473BBEA14F4",
-  "size": 44123269,
-  "published": "2026-12-25",
+  "version": "5.24",
+  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.24/BackupScheduler_Setup.exe",
+  "sha256": "57E4668497A584BC01E9FEF500B50706794C2ED8925DD766B0AF926A795535FD",
+  "size": 44152855,
+  "published": "2026-12-26",
   "notes": [
-    "Hyper-V jobs can place snapshots in date-wise YYYY-MM-DD subfolders at every destination, with retention across all date folders.",
-    "Hyper-V jobs can copy completed snapshots to additional local, network/NAS or cloud destinations with their own saved credentials.",
-    "The login screen shows the default admin / admin hint only while the default password is still active.",
-    "Failed WhatsApp test alerts now explain the cause (such as an invalid Meta access token on 401) instead of displaying contradictory success wording.",
-    "Includes all 5.22 SQL Server options and improvements."
+    "New backup job types: VMware vSphere VMs (PowerCLI), Proxmox VE VMs/containers (API + SSH/SCP), SAP HANA (hdbsql), PostgreSQL (pg_dump), MySQL/MariaDB (mysqldump/mariadb-dump) and MongoDB (mongodump).",
+    "New jobs include Test connection and Discover buttons, encrypted saved credentials and run history in the same console.",
+    "All workloads publish dated snapshots to local, NAS and cloud destinations with optional ZIP compression and Keep last N retention.",
+    "The in-app updater now uses backupscheduler.in/version.json with automatic fallback to the Cloudflare Worker and GitHub Pages copies of the manifest.",
+    "Setup now closes a running Backup Scheduler automatically before upgrading, and in-app settings/log downloads open the Windows Save dialog."
   ]
 }

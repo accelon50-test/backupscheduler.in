@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Backup Scheduler — Reliable backups for every workload</title>
-  <meta name="description" content="Backup Scheduler protects files, Hyper-V virtual machines and SQL Server databases with scheduled backups to local, NAS, AWS S3 and Azure Blob storage.">
+  <meta name="description" content="Backup Scheduler protects files, Hyper-V and VMware vSphere VMs, Proxmox VE VMs/containers, SQL Server, SAP HANA, PostgreSQL, MySQL/MariaDB and MongoDB with scheduled backups to local, NAS, AWS S3 and Azure Blob storage.">
   <link rel="canonical" href="https://backupscheduler.in/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -45,9 +45,10 @@
           <span class="eyebrow">Windows backup &amp; recovery</span>
           <h1>Backups that <em>verify themselves.</em></h1>
           <p class="hero-lead">
-            One console for files, Hyper-V virtual machines and SQL Server databases.
-            Schedule, run and verify every backup to local disks, authenticated NAS shares,
-            AWS S3 or Azure Blob — and see exactly what happened, every time.
+            One console for files, Hyper-V and VMware vSphere VMs, Proxmox VE, SQL Server,
+            SAP HANA, PostgreSQL, MySQL/MariaDB and MongoDB. Schedule, run and verify every
+            backup to local disks, authenticated NAS shares, AWS S3 or Azure Blob — and see
+            exactly what happened, every time.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://github.com/accelon50-test/backupscheduler.in/releases/latest/download/BackupScheduler_Setup.exe" download>
@@ -89,8 +90,8 @@
               <div class="mock-rows">
                 <div class="mock-row"><i></i><span>Files · Finance share</span><em class="ok">Success</em></div>
                 <div class="mock-row"><i></i><span>Hyper-V · SQL-PROD-01</span><em class="ok">Success</em></div>
-                <div class="mock-row"><i class="warn"></i><span>SQL · ERP database</span><em>Running</em></div>
-                <div class="mock-row"><i></i><span>Files · Design archive → S3</span><em class="ok">Success</em></div>
+                <div class="mock-row"><i class="warn"></i><span>PostgreSQL · ERP database</span><em>Running</em></div>
+                <div class="mock-row"><i></i><span>VMware · App server → S3</span><em class="ok">Success</em></div>
               </div>
             </div>
           </div>
@@ -104,8 +105,8 @@
     <div class="wrap">
       <div class="grid grid-4" style="align-items:center;text-align:center">
         <div class="tiny muted"><strong style="color:var(--text-2)">Windows Server</strong><br>2016 · 2019 · 2022 · 2025</div>
-        <div class="tiny muted"><strong style="color:var(--text-2)">Microsoft Hyper-V</strong><br>Host-level VM backup</div>
-        <div class="tiny muted"><strong style="color:var(--text-2)">SQL Server</strong><br>Full database backups</div>
+        <div class="tiny muted"><strong style="color:var(--text-2)">Virtualization</strong><br>Hyper-V · VMware vSphere · Proxmox VE</div>
+        <div class="tiny muted"><strong style="color:var(--text-2)">Databases</strong><br>SQL Server · SAP HANA · PostgreSQL · MySQL · MongoDB</div>
         <div class="tiny muted"><strong style="color:var(--text-2)">Cloud &amp; NAS</strong><br>SMB · AWS S3 · Azure Blob</div>
       </div>
     </div>
@@ -119,7 +120,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.4-4.4M12 15l-4.4-4.4"/><path d="M4.5 19.5h15"/><path d="M7 6.5 12 3l5 3.5"/></svg>
         </span>
         <div style="flex:1 1 380px;min-width:280px">
-          <h3 style="font-size:18px;margin-bottom:6px">Download Backup Scheduler 5.23</h3>
+          <h3 style="font-size:18px;margin-bottom:6px">Download Backup Scheduler 5.24</h3>
           <p style="margin:0">Windows installer (64-bit). Installs to <strong>C:\Program Files\Backup Scheduler</strong>, adds a <strong>Desktop icon</strong> and a Start Menu shortcut, and registers in Apps &amp; features. On Windows Server 2016 / 2019, setup installs the Microsoft Edge WebView2 Runtime automatically when needed (internet connection required during setup). The ZIP contains the <strong>same setup EXE</strong> plus a README. The <strong>15-day evaluation starts the first time you launch the app</strong> — no account, no licence key, no internet connection required.</p>
           <div class="hero-actions" style="margin-top:16px">
             <a class="btn btn-primary" href="https://github.com/accelon50-test/backupscheduler.in/releases/latest/download/BackupScheduler_Setup.exe" download>
@@ -131,8 +132,8 @@
               Download ZIP (41.6 MB)
             </a>
           </div>
-          <p class="tiny muted" style="margin:12px 0 0">Installer SHA-256 <code style="word-break:break-all">E3D281BA98791FCEFD72D16CFDBDDA304EA942FD2CC54D1B5F5DF473BBEA14F4</code></p>
-          <p class="tiny muted" style="margin:4px 0 0">ZIP SHA-256 <code style="word-break:break-all">BF9B981A7FBD8494416FF0125E667978E3ABC74D4640EA5A164DCF0DC197A772</code> · Need a key? <a href="licensing.html#request">Request a licence</a></p>
+          <p class="tiny muted" style="margin:12px 0 0">Installer SHA-256 <code style="word-break:break-all">57E4668497A584BC01E9FEF500B50706794C2ED8925DD766B0AF926A795535FD</code></p>
+          <p class="tiny muted" style="margin:4px 0 0">ZIP SHA-256 <code style="word-break:break-all">4D2E7BFB39869690B8B086E34C0533DF6B3F7A1E333F94CFD85F64A2BC0F01D6</code> · Need a key? <a href="licensing.html#request">Request a licence</a></p>
         </div>
         <div style="flex:0 1 320px;min-width:260px">
           <div class="check-list" style="margin-top:0">
@@ -177,6 +178,54 @@
           <h3>SQL Server databases</h3>
           <p>Back up all non-system databases or selected databases with optional SQL authentication, run-as account and retention.</p>
           <ul><li>All non-system or selected databases</li><li>Online-only, per-DB subfolders, Copy Only, verify</li><li>Shared local temporary folder, encrypted credentials</li></ul>
+        </article>
+        <article class="card">
+          <span class="ico amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.8"/><rect x="3" y="14" width="18" height="6" rx="1.8"/><path d="M7 7.5h.1M7 17h.1M11 7.5h5M11 17h5"/></svg>
+          </span>
+          <h3>VMware vSphere VMs</h3>
+          <p>Protect VMs on vCenter or standalone ESXi through VMware PowerCLI. Powered-off VMs are exported as OVA files; running VMs are copied from their datastore using a temporary snapshot.</p>
+          <ul><li>Test connection and discover VMs</li><li>Multiple VMs per job, optional ZIP</li><li>Quiesced snapshots; removed after the copy</li></ul>
+        </article>
+        <article class="card">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.8"/><rect x="3" y="14" width="18" height="6" rx="1.8"/><path d="M7 7h.1M7 17h.1M11 7h5M11 17h5"/></svg>
+          </span>
+          <h3>Proxmox VE VMs &amp; containers</h3>
+          <p>Create vzdump backups through the Proxmox VE API in directory storage, download them over SSH/SCP, then remove the temporary volume only after every destination has succeeded.</p>
+          <ul><li>QEMU VMs and LXC containers</li><li>Password or API token authentication</li><li>Snapshot, suspend or stop backup mode</li></ul>
+        </article>
+        <article class="card">
+          <span class="ico blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.6" rx="8.2" ry="3.1"/><path d="M3.8 5.6v6.2c0 1.7 3.7 3.1 8.2 3.1s8.2-1.4 8.2-3.1V5.6"/><path d="M3.8 11.8v6.2c0 1.7 3.7 3.1 8.2 3.1s8.2-1.4 8.2-3.1v-6.2"/></svg>
+          </span>
+          <h3>SAP HANA</h3>
+          <p>Run BACKUP DATA with hdbsql for one tenant database or the full system, then collect the backup files from the server folder and publish them to every destination.</p>
+          <ul><li>Tenant database or full system backups</li><li>Server folder plus optional local/mounted path</li><li>Dated snapshots with "Keep last N"</li></ul>
+        </article>
+        <article class="card">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.6" rx="8.2" ry="3.1"/><path d="M3.8 5.6v6.2c0 1.7 3.7 3.1 8.2 3.1s8.2-1.4 8.2-3.1V5.6"/><path d="M3.8 11.8v6.2c0 1.7 3.7 3.1 8.2 3.1s8.2-1.4 8.2-3.1v-6.2"/></svg>
+          </span>
+          <h3>PostgreSQL</h3>
+          <p>Dump selected databases or every user database with pg_dump in PostgreSQL custom format, then store each dated snapshot at every destination.</p>
+          <ul><li>psql test connection and database discovery</li><li>Selected or all user databases</li><li>Password passed through the environment, never arguments</li></ul>
+        </article>
+        <article class="card">
+          <span class="ico green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.6" rx="8.2" ry="3.1"/><path d="M3.8 5.6v6.2c0 1.7 3.7 3.1 8.2 3.1s8.2-1.4 8.2-3.1V5.6"/><path d="M3.8 11.8v6.2c0 1.7 3.7 3.1 8.2 3.1s8.2-1.4 8.2-3.1v-6.2"/></svg>
+          </span>
+          <h3>MySQL &amp; MariaDB</h3>
+          <p>Create consistent logical backups with mysqldump or mariadb-dump for selected databases or all user databases on the server.</p>
+          <ul><li>Routines, triggers, events and hex-blob</li><li>Single transaction and quick options</li><li>Encrypted credentials in a temporary option file</li></ul>
+        </article>
+        <article class="card">
+          <span class="ico amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4.2 2.8 6.3 6.2 6.3 9.7A6.3 6.3 0 0 1 12 19a6.3 6.3 0 0 1-6.3-6.3C5.7 9.2 7.8 5.8 12 3Z"/><path d="M12 19v-7"/></svg>
+          </span>
+          <h3>MongoDB</h3>
+          <p>Back up selected databases or all user databases with mongodump, with test connection and discovery through mongosh.</p>
+          <ul><li>Optional authentication database</li><li>Password supplied via a temporary config file</li><li>Each database dumped to its own dated folder</li></ul>
         </article>
         <article class="card">
           <span class="ico amber">
@@ -281,7 +330,7 @@
           <div class="steps mt-24">
             <div class="step"><div><h3>Install and sign in</h3><p>Run the installer, open the console, sign in with the administrator account and change the password.</p></div></div>
             <div class="step"><div><h3>Add storage</h3><p>Choose local, NAS, AWS or Azure, enter the credentials and use <em>Test connection</em> before attaching it.</p></div></div>
-            <div class="step"><div><h3>Create a job</h3><p>Pick the workload, source, destination and schedule. Hyper-V and SQL jobs ask for the host or instance details.</p></div></div>
+            <div class="step"><div><h3>Create a job</h3><p>Pick the workload, source, destination and schedule. Hyper-V, VMware, Proxmox and database jobs ask for the connection details and include <em>Test connection</em> and <em>Discover</em> buttons where supported.</p></div></div>
             <div class="step"><div><h3>Run and verify</h3><p>Run once, then check Run History and Activity Logs. Alerts can notify you on success or failure.</p></div></div>
           </div>
         </div>
@@ -380,7 +429,7 @@
           </span>
           <span>Backup Scheduler<small>Data protection</small></span>
         </a>
-        <p>Reliable, verifiable backups for Windows files, Hyper-V and SQL Server — on-premises or in the cloud.</p>
+        <p>Reliable, verifiable backups for Windows files, virtual machines and databases — on-premises or in the cloud.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -406,7 +455,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year">2026</span> Backup Scheduler. All rights reserved.</span>
-      <span>Windows Server · Hyper-V · SQL Server · SMB · AWS S3 · Azure Blob</span>
+      <span>Windows Server · Hyper-V · VMware · Proxmox · SQL Server · SAP HANA · PostgreSQL · MySQL · MongoDB · SMB · AWS S3 · Azure Blob</span>
     </div>
   </div>
 </footer>
