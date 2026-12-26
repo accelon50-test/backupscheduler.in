@@ -206,7 +206,8 @@ server {
 4. Update the versions, sizes and SHA-256 values in `index.html`, `version.json`
    and the GitHub release assets after each app build.
 5. Check the edition table on `licensing.html` if your licence levels change.
-6. The request form only builds a `mailto:` link — it does not post to a server.
+6. The request form only builds a `mailto:` link addressed to
+   `sales@backupscheduler.in` and `support@backupscheduler.in` — it does not post to a server.
    If you want a hosted form, point it at your own endpoint and keep the same
    fields (Machine ID, edition, term from 1 month, contact name, required phone, contact e-mail).
 7. Keep the licence key generator and private seed off the web server that hosts

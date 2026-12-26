@@ -68,7 +68,7 @@
 
       if (fullName.length < 2) {
         form.elements.contact_name.focus();
-        form.elements.contact_name.setCustomValidity("Enter your name so our sales team knows who to contact.");
+        form.elements.contact_name.setCustomValidity("Enter your name so our team knows who to contact.");
         form.elements.contact_name.reportValidity();
         return;
       }
@@ -95,7 +95,7 @@
         "Please contact me about a signed licence key for this machine."
       ].join("\r\n");
 
-      location.href = "mailto:sales@backupscheduler.in"
+      location.href = "mailto:sales@backupscheduler.in,support@backupscheduler.in"
         + "?subject=" + encodeURIComponent(subject)
         + "&body=" + encodeURIComponent(body);
     });
