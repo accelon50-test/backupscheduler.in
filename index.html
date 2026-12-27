@@ -120,7 +120,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.4-4.4M12 15l-4.4-4.4"/><path d="M4.5 19.5h15"/><path d="M7 6.5 12 3l5 3.5"/></svg>
         </span>
         <div style="flex:1 1 380px;min-width:280px">
-          <h3 style="font-size:18px;margin-bottom:6px">Download Backup Scheduler 5.24</h3>
+          <h3 style="font-size:18px;margin-bottom:6px">Download Backup Scheduler 5.25</h3>
           <p style="margin:0">Windows installer (64-bit). Installs to <strong>C:\Program Files\Backup Scheduler</strong>, adds a <strong>Desktop icon</strong> and a Start Menu shortcut, and registers in Apps &amp; features. On Windows Server 2016 / 2019, setup installs the Microsoft Edge WebView2 Runtime automatically when needed (internet connection required during setup). The ZIP contains the <strong>same setup EXE</strong> plus a README. The <strong>15-day evaluation starts the first time you launch the app</strong> — no account, no licence key, no internet connection required.</p>
           <div class="hero-actions" style="margin-top:16px">
             <a class="btn btn-primary" href="https://github.com/accelon50-test/backupscheduler.in/releases/latest/download/BackupScheduler_Setup.exe" download>
@@ -132,8 +132,8 @@
               Download ZIP (41.6 MB)
             </a>
           </div>
-          <p class="tiny muted" style="margin:12px 0 0">Installer SHA-256 <code style="word-break:break-all">57E4668497A584BC01E9FEF500B50706794C2ED8925DD766B0AF926A795535FD</code></p>
-          <p class="tiny muted" style="margin:4px 0 0">ZIP SHA-256 <code style="word-break:break-all">4D2E7BFB39869690B8B086E34C0533DF6B3F7A1E333F94CFD85F64A2BC0F01D6</code> · Need a key? <a href="licensing.html#request">Request a licence</a></p>
+          <p class="tiny muted" style="margin:12px 0 0">Installer SHA-256 <code style="word-break:break-all">302D759C23C0FBF52A52EBD965368AE3F7A637D235879B9B64DEBC41558EC2AB</code></p>
+          <p class="tiny muted" style="margin:4px 0 0">ZIP SHA-256 <code style="word-break:break-all">170A6002DCEE30C98F048B3D0E017CB84F5C722B130379C9810C5C9B8B0639E9</code> · Need a key? <a href="licensing.html#request">Request a licence</a></p>
         </div>
         <div style="flex:0 1 320px;min-width:260px">
           <div class="check-list" style="margin-top:0">
@@ -185,7 +185,7 @@
           </span>
           <h3>VMware vSphere VMs</h3>
           <p>Protect VMs on vCenter or standalone ESXi through VMware PowerCLI. Powered-off VMs are exported as OVA files; running VMs are copied from their datastore using a temporary snapshot.</p>
-          <ul><li>Test connection and discover VMs</li><li>Multiple VMs per job, optional ZIP</li><li>Quiesced snapshots; removed after the copy</li></ul>
+          <ul><li>Enterprise or Enterprise Pro edition</li><li>Test connection and discover VMs</li><li>Multiple VMs per job, optional ZIP</li></ul>
         </article>
         <article class="card">
           <span class="ico">
@@ -193,7 +193,7 @@
           </span>
           <h3>Proxmox VE VMs &amp; containers</h3>
           <p>Create vzdump backups through the Proxmox VE API in directory storage, download them over SSH/SCP, then remove the temporary volume only after every destination has succeeded.</p>
-          <ul><li>QEMU VMs and LXC containers</li><li>Password or API token authentication</li><li>Snapshot, suspend or stop backup mode</li></ul>
+          <ul><li>Enterprise or Enterprise Pro edition</li><li>QEMU VMs and LXC containers</li><li>Password or API token; snapshot, suspend or stop mode</li></ul>
         </article>
         <article class="card">
           <span class="ico blue">
@@ -367,40 +367,40 @@
       <div class="section-head center">
         <span class="eyebrow">Editions</span>
         <h2>Start with evaluation, scale when you need</h2>
-        <p>Every edition includes the full engine. Editions differ in licensed capacity for jobs and protected data.</p>
+        <p>Standard covers files, Hyper-V, SQL Server and every supported database engine. Enterprise adds VMware vSphere and Proxmox VE. Evaluation unlocks every feature free for 15 days.</p>
       </div>
       <div class="grid grid-4">
         <article class="card plan">
           <span class="name">Evaluation</span>
           <div class="price">Free <small>/ 15 days</small></div>
           <p class="sub">Try every feature on one machine.</p>
-          <ul><li>All backup types</li><li>All storage targets</li><li>Activity logs</li><li>Email &amp; WhatsApp alerts</li></ul>
+          <ul><li>All backup types including VMware &amp; Proxmox</li><li>All storage targets</li><li>Activity logs</li><li>Email &amp; WhatsApp alerts</li></ul>
           <a class="btn btn-ghost" href="licensing.html">How it works</a>
         </article>
         <article class="card plan">
           <span class="name">Standard</span>
           <div class="price">₹999</div>
-          <p class="sub">For small teams and single servers.</p>
-          <ul><li>Up to 50 jobs</li><li>Up to 10 TB protected</li><li>1 Machine ID</li><li>Email support</li></ul>
+          <p class="sub">For small teams protecting files, Hyper-V and databases.</p>
+          <ul><li>Files, Hyper-V &amp; SQL Server</li><li>SAP HANA, PostgreSQL, MySQL/MariaDB &amp; MongoDB</li><li>Up to 50 jobs · 10 TB protected</li><li>1 Machine ID · Email support</li></ul>
           <a class="btn btn-ghost" href="licensing.html#request">Request a licence</a>
         </article>
         <article class="card plan featured">
           <span class="badge">MOST POPULAR</span>
           <span class="name">Enterprise</span>
           <div class="price">₹1,999</div>
-          <p class="sub">For production estates and multiple workloads.</p>
-          <ul><li>Up to 250 jobs</li><li>Up to 50 TB protected</li><li>1 Machine ID</li><li>Priority support</li></ul>
+          <p class="sub">Adds virtual machine protection for production estates.</p>
+          <ul><li>Everything in Standard</li><li>VMware vSphere VMs (PowerCLI)</li><li>Proxmox VE VMs &amp; containers</li><li>Up to 250 jobs · 50 TB · Priority support</li></ul>
           <a class="btn btn-primary" href="licensing.html#request">Request a licence</a>
         </article>
         <article class="card plan">
           <span class="name">Enterprise Pro</span>
           <div class="price">Contact <small>us</small></div>
           <p class="sub">For larger deployments and procurement.</p>
-          <ul><li>Up to 250 jobs</li><li>Up to 50 TB protected</li><li>Volume terms</li><li>Priority support</li></ul>
+          <ul><li>Everything in Enterprise</li><li>Custom pricing &amp; terms</li><li>Up to 250 jobs · 50 TB protected</li><li>Priority support</li></ul>
           <a class="btn btn-ghost" href="licensing.html#request">Contact sales</a>
         </article>
       </div>
-      <p class="tiny muted mt-24" style="text-align:center">Prices are in Indian Rupees (INR). Enterprise Pro pricing and all licence terms are provided on request.</p>
+      <p class="tiny muted mt-24" style="text-align:center">Prices are in Indian Rupees (INR). Standard includes files, Hyper-V, SQL Server and all database engines; VMware vSphere and Proxmox VE require Enterprise or Enterprise Pro. Enterprise Pro pricing and terms are provided on request.</p>
     </div>
   </section>
 

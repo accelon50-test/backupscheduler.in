@@ -1,14 +1,14 @@
 {
-  "version": "5.24",
-  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.24/BackupScheduler_Setup.exe",
-  "sha256": "57E4668497A584BC01E9FEF500B50706794C2ED8925DD766B0AF926A795535FD",
-  "size": 44152855,
-  "published": "2026-12-26",
+  "version": "5.25",
+  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.25/BackupScheduler_Setup.exe",
+  "sha256": "302D759C23C0FBF52A52EBD965368AE3F7A637D235879B9B64DEBC41558EC2AB",
+  "size": 44155328,
+  "published": "2026-12-27",
   "notes": [
-    "New backup job types: VMware vSphere VMs (PowerCLI), Proxmox VE VMs/containers (API + SSH/SCP), SAP HANA (hdbsql), PostgreSQL (pg_dump), MySQL/MariaDB (mysqldump/mariadb-dump) and MongoDB (mongodump).",
-    "New jobs include Test connection and Discover buttons, encrypted saved credentials and run history in the same console.",
-    "All workloads publish dated snapshots to local, NAS and cloud destinations with optional ZIP compression and Keep last N retention.",
-    "The in-app updater now uses backupscheduler.in/version.json with automatic fallback to the Cloudflare Worker and GitHub Pages copies of the manifest.",
-    "Setup now closes a running Backup Scheduler automatically before upgrading, and in-app settings/log downloads open the Windows Save dialog."
+    "Standard (edition 1) now includes Files/Folders, Hyper-V, SQL Server and every database engine: SAP HANA, PostgreSQL, MySQL/MariaDB and MongoDB.",
+    "VMware vSphere and Proxmox VE backups require Enterprise (edition 2) or Enterprise Pro (edition 3); Standard and expired licences refuse those jobs with a clear upgrade message. The free 15-day Evaluation still unlocks every backup type.",
+    "The console now shows the current edition, included workloads and upgrade requirements on the Licence page and in the job editor; blocked scheduled jobs advance to their next schedule slot instead of retrying continuously.",
+    "The Licence Generator uses the same edition names: Standard, Enterprise and Enterprise Pro. Keys already issued with edition code 3 remain valid.",
+    "Includes all 5.24 features: VMware vSphere (PowerCLI), Proxmox VE (API + SSH/SCP), SAP HANA, PostgreSQL, MySQL/MariaDB and MongoDB jobs, dated snapshot publishing with optional ZIP and Keep last N retention, automatic installer upgrade over a running app, Save-dialog downloads and the in-app updater with fallback mirrors."
   ]
 }

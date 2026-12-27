@@ -98,22 +98,22 @@
       <div class="section-head">
         <span class="eyebrow">Editions</span>
         <h2>What each licence unlocks</h2>
-        <p>All editions use the same engine. The difference is the number of jobs and the protected data footprint.</p>
+        <p>Standard covers daily workloads and databases; Enterprise adds VMware vSphere and Proxmox VE. Every feature is unlocked during the 15-day evaluation.</p>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Edition</th><th>Price (INR)</th><th>Code</th><th>Backup jobs</th><th>Protected data</th><th>Support</th></tr>
+            <tr><th>Edition</th><th>Price (INR)</th><th>Code</th><th>Backup types included</th><th>Capacity</th><th>Support</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Evaluation</strong></td><td>Free for 15 days</td><td>—</td><td>—</td><td>—</td><td>15 days, community</td></tr>
-            <tr><td><strong>Standard</strong></td><td>₹999</td><td>1</td><td>50</td><td>10 TB</td><td>Email support</td></tr>
-            <tr><td><strong>Enterprise</strong></td><td>₹1,999</td><td>2</td><td>250</td><td>50 TB</td><td>Priority support</td></tr>
-            <tr><td><strong>Enterprise Pro</strong></td><td>Contact us</td><td>3</td><td>250</td><td>50 TB</td><td>Priority + volume terms</td></tr>
+            <tr><td><strong>Evaluation</strong></td><td>Free for 15 days</td><td>—</td><td>All backup types, including VMware and Proxmox</td><td>Full feature trial</td><td>15 days, community</td></tr>
+            <tr><td><strong>Standard</strong></td><td>₹999</td><td>1</td><td>Files, Hyper-V, SQL Server, SAP HANA, PostgreSQL, MySQL/MariaDB, MongoDB</td><td>50 jobs · 10 TB</td><td>Email support</td></tr>
+            <tr><td><strong>Enterprise</strong></td><td>₹1,999</td><td>2</td><td>Everything in Standard plus VMware vSphere and Proxmox VE</td><td>250 jobs · 50 TB</td><td>Priority support</td></tr>
+            <tr><td><strong>Enterprise Pro</strong></td><td>Contact us</td><td>3</td><td>Everything in Enterprise with custom pricing and terms</td><td>250 jobs · 50 TB</td><td>Priority support + custom terms</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tiny muted mt-24">The edition code is signed into the key and shown in the console. Job and data figures describe the licensed capacity for each edition; Enterprise Pro pricing and volume terms are provided on request.</p>
+      <p class="tiny muted mt-24">The edition code is signed into the key and shown in the console. Standard unlocks files, Hyper-V, SQL Server and all supported database engines; VMware vSphere and Proxmox VE require Enterprise (code 2) or Enterprise Pro (code 3). Enterprise Pro pricing and terms are provided on request.</p>
     </div>
   </section>
 
@@ -180,8 +180,12 @@
           <p>No. The console has no telemetry. Backup data goes only to the storage targets you configure.</p>
         </article>
         <article class="card">
+          <h3>Which backup types are included in each edition?</h3>
+          <p>Standard (code 1) unlocks files and folders, Hyper-V, SQL Server, SAP HANA, PostgreSQL, MySQL/MariaDB and MongoDB. VMware vSphere and Proxmox VE require Enterprise (code 2) or Enterprise Pro (code 3). A 15-day Evaluation unlocks every backup type.</p>
+        </article>
+        <article class="card">
           <h3>Can I run several servers?</h3>
-          <p>Yes. Each protected machine needs its own key and Machine ID. Volume and Enterprise Pro terms are available for larger estates.</p>
+          <p>Yes. Each protected machine needs its own key and Machine ID. Enterprise Pro pricing, volume terms and custom procurement are available for larger estates.</p>
         </article>
       </div>
     </div>
@@ -197,7 +201,7 @@
             <p style="margin:0 0 18px">Open <strong>Settings → License</strong> in the app, copy the Machine ID and tell us the edition and term you need. Add your name, phone number and e-mail so our sales and support team can reply with your signed key file.</p>
             <div class="check-list">
               <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>No account required</strong><small>We only need the Machine ID, edition, term and your contact details.</small></div></div>
-              <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>Typical turnaround</strong><small>One business day for standard editions.</small></div></div>
+              <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>Typical turnaround</strong><small>One business day for Standard and Enterprise requests; Enterprise Pro terms are quoted on request.</small></div></div>
             </div>
           </div>
           <form id="licence-form" class="panel" style="display:grid;gap:12px">
@@ -208,9 +212,9 @@
             <label class="tiny muted" for="edition">Edition</label>
             <select id="edition" name="edition"
               style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
-              <option>Standard</option>
-              <option selected>Enterprise</option>
-              <option>Enterprise Pro</option>
+              <option>Standard — files, Hyper-V &amp; databases</option>
+              <option selected>Enterprise — adds VMware &amp; Proxmox</option>
+              <option>Enterprise Pro — custom pricing &amp; terms</option>
             </select>
 
             <label class="tiny muted" for="term">Term</label>
