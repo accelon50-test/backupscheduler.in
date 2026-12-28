@@ -11,7 +11,7 @@ Backup Scheduler is Windows backup software for files, virtual machines and data
 - [Licensing](https://backupscheduler.in/licensing.html): Edition limits, offline activation, FAQ and a licence request form that submits directly to sales@ and support@ without needing a mail client.
 - [About](https://backupscheduler.in/about.html): Product background and team.
 - [Contact](https://backupscheduler.in/about.html#contact): sales@backupscheduler.in and support@backupscheduler.in; Monday–Friday, 09:00–18:00 IST.
-- [Download](https://backupscheduler.in/#download): Version 5.26 Windows 64-bit installer and ZIP, hosted on the existing GitHub project releases.
+- [Download](https://backupscheduler.in/#download): Version 5.27 Windows 64-bit installer and ZIP, hosted on the existing GitHub project releases.
 - [General website/product terms](https://backupscheduler.in/terms.html): Summary of downloads, evaluation, licensing and contact practices; not bespoke contractual terms or legal guarantees.
 
 ## Agent access

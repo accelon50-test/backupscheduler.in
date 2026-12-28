@@ -15,7 +15,7 @@ Static, self-contained site (no build step, no external fonts, scripts or CDNs).
 | `terms.html` | General website/product terms (downloads, evaluation, licensing, contact) |
 | `agent-tools.js`, `agent-data.json`, `index.md`, `llms.txt`, `robots.txt`, `sitemap.xml` | Read-only public product information for agents and crawlers (no licence submission) |
 | `og-cover.png`, `apple-touch-icon.png` | Social preview image (1200x630) and home-screen icon |
-| GitHub Releases (`v5.26`) | `BackupScheduler_Setup.exe` and `BackupScheduler_Setup.zip` served by the download buttons and in-app updater |
+| GitHub Releases (`v5.27`) | `BackupScheduler_Setup.exe` and `BackupScheduler_Setup.zip` served by the download buttons and in-app updater |
 
 ## Download package
 
@@ -49,16 +49,16 @@ release assets:
 # 2. stage canonical asset names (no version suffix)
 $stage = Join-Path $env:TEMP "bs-release"
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
-Copy-Item .\BackupScheduler_Setup_5.26.exe "$stage\BackupScheduler_Setup.exe" -Force
+Copy-Item .\BackupScheduler_Setup_5.27.exe "$stage\BackupScheduler_Setup.exe" -Force
 Copy-Item .\README.txt "$stage\README.txt" -Force
 Compress-Archive -Path "$stage\BackupScheduler_Setup.exe", "$stage\README.txt" `
   -DestinationPath "$stage\BackupScheduler_Setup.zip" -Force
 
 # 3. create or refresh the GitHub release assets
-gh release create v5.26 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
-  --repo accelon50-test/backupscheduler.in --title "Backup Scheduler 5.26"
+gh release create v5.27 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
+  --repo accelon50-test/backupscheduler.in --title "Backup Scheduler 5.27"
 # For an existing release:
-gh release upload v5.26 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
+gh release upload v5.27 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
   --repo accelon50-test/backupscheduler.in --clobber
 
 # 4. update the sizes and SHA-256 values shown on index.html and version.json
@@ -67,23 +67,26 @@ Get-FileHash "$stage\BackupScheduler_Setup.zip" -Algorithm SHA256
 ```
 
 Current installer: 42.2 MB, SHA-256
-`FE762585DC41CBB1BC71A3533012A96303416ECE2A61D799C7ABE48076A5D0FF`.
-ZIP: 41.7 MB, SHA-256
-`66235BA9B427E7F2F5A974A33591CD6398E64C26181A5745B8DD35C23C0E861D`.
+`706F01A06AB0BA3738787FEC5F06D17276EB5E07B89313F87514A6835FA72D2F`.
+ZIP: 41.8 MB, SHA-256
+`1BA5BDBAC0F1D31BC25FA4D2CEE4B50832E6C233DF107205E9C102327F842873`.
 
 ## In-app updates
 
-`version.json` is the update manifest read by **Check for updates** in the app.
-It is served with the website at `https://backupscheduler.in/version.json`:
+`version.json` is the update manifest. Since 5.27 the app checks it
+automatically in the background (shortly after startup, then every 6 hours,
+with a 30-minute retry after a failed check) and the manifest source is fixed
+in the backend. It is served with the website at
+`https://backupscheduler.in/version.json`:
 
 ```json
 {
-  "version": "5.26",
-  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.26/BackupScheduler_Setup.exe",
-  "sha256": "FE762585DC41CBB1BC71A3533012A96303416ECE2A61D799C7ABE48076A5D0FF",
-  "size": 44279297,
+  "version": "5.27",
+  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.27/BackupScheduler_Setup.exe",
+  "sha256": "706F01A06AB0BA3738787FEC5F06D17276EB5E07B89313F87514A6835FA72D2F",
+  "size": 44279837,
   "published": "2026-12-28",
-  "notes": ["Backup Scheduler 5.26 is the current release."]
+  "notes": ["Backup Scheduler 5.27 is the current release."]
 }
 ```
 
@@ -93,15 +96,20 @@ It is served with the website at `https://backupscheduler.in/version.json`:
   manifest stays on `backupscheduler.in`.
 - `sha256` and `size` are mandatory; the app verifies both before starting setup.
 - `notes` is optional and is displayed on the License page when an update is available.
-- The production manifest URL is `https://backupscheduler.in/version.json`.
-  `DEFAULT_UPDATE_URL` in `vaultis/addon/runtime.py` points there, and the
-  updater falls back to the Cloudflare Worker and GitHub Pages copies of the
-  same manifest if the custom domain cannot be reached. An administrator can
-  still save a different URL from **License → Software updates → Update source**,
-  or set the `BACKUP_SCHEDULER_UPDATE_URL` environment variable.
+- The production manifest URL is fixed in the backend at
+  `https://backupscheduler.in/version.json` (`DEFAULT_UPDATE_URL` in
+  `vaultis/addon/runtime.py`). The updater falls back to the Cloudflare Worker
+  and GitHub Pages copies of the same manifest only if the custom domain
+  cannot be reached. The console no longer shows or saves a manifest URL; any
+  older `update_manifest_url` saved in state is removed at startup. The
+  `BACKUP_SCHEDULER_UPDATE_URL` environment variable exists only as an internal
+  diagnostic/test override.
 
 After publishing a new installer, update `version.json` in the same commit so
-clients see the new release. The update is downloaded to the Windows temp folder,
+clients see the new release without any console action. The License page and
+the **Update** badge on the License navigation item surface an available
+update; administrators can install it from the License page after the
+SHA-256 check and confirmation prompt. The update is downloaded to the Windows temp folder,
 SHA-256 verified, and then started with elevation; the app closes while Inno
 Setup installs the new build.
 
@@ -225,7 +233,7 @@ server {
 - Custom domain: `backupscheduler.in` (point DNS/CNAME to the chosen host and
   enable HTTPS).
 - The download buttons use the stable `releases/latest/download/` URLs, and
-  `version.json` points its `url` at the matching `v5.26` release asset.
+  `version.json` points its `url` at the matching `v5.27` release asset.
 
 ### Azure Static Web Apps / S3 + CloudFront
 

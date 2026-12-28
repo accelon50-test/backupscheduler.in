@@ -1,15 +1,13 @@
 {
-  "version": "5.26",
-  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.26/BackupScheduler_Setup.exe",
-  "sha256": "FE762585DC41CBB1BC71A3533012A96303416ECE2A61D799C7ABE48076A5D0FF",
-  "size": 44279297,
+  "version": "5.27",
+  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.27/BackupScheduler_Setup.exe",
+  "sha256": "706F01A06AB0BA3738787FEC5F06D17276EB5E07B89313F87514A6835FA72D2F",
+  "size": 44279837,
   "published": "2026-12-28",
   "notes": [
-    "Live backup progress: running jobs, Run History and the dashboard show an overall percentage plus the current stage and stage percentage (compress, export, copy, publish, verify and finalize), with 100% marked done.",
-    "Runs left unfinished by a shutdown or restart are marked Interrupted on the next start (with their last stage in the log) instead of staying Running, and recent interrupted runs raise the dashboard Attention status.",
-    "Double-click any Run History or Activity log entry to open its full timed log, and use Open folder / Open run folder / Open job folder to jump straight to destinations in File Explorer.",
-    "Folder and file fields now use a Windows Explorer-style browser: Quick Access and drives sidebar, Back/Forward/Up/Refresh, breadcrumb with editable address bar, Name/Date modified/Type/Size columns, folders and files, double-click to open folders.",
-    "The 15-day evaluation record is now encrypted and authenticated across several hidden locations with a signed last-seen date. Existing trial records migrate with their original start date; editing or deleting the files, moving the clock back or reinstalling does not restart or extend evaluation.",
-    "Includes all 5.25 edition gating (Standard, Enterprise, Enterprise Pro) and the 5.24 VMware, Proxmox and database backup engines."
+    "The update manifest source is now fixed in the backend (https://backupscheduler.in/version.json, with read-only mirror fallbacks); the editable Update source (manifest URL) setting has been removed from the License page.",
+    "The dashboard header no longer has Update or Check for updates buttons. The app checks for a newer release automatically in the background shortly after startup and every 6 hours, and shows an Update badge on License when one is available.",
+    "Background auto-refresh keeps the open page, sidebar health and update status current every 10 seconds, and refreshes immediately when the window returns to the foreground.",
+    "Includes all 5.26 live progress, interrupted-run recovery, full log viewer, Explorer-style folder browser and encrypted evaluation changes."
   ]
 }
