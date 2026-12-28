@@ -1,0 +1,7 @@
+# GitHub Pages (legacy Jekyll build) must not publish the PHP endpoint source
+# or repository tooling. The PHP host (Hostinger) serves request.php itself;
+# Cloudflare Workers omits the same files via .assetsignore.
+exclude:
+  - request.php
+  - README.md
+  - wrangler.jsonc

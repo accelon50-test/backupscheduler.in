@@ -12,8 +12,3 @@ Thumbs.db
 # Private request copies / rate-limit data written by request.php at runtime
 .bs-private/
 bs-private/
-
-# PHP licence request endpoint: deployed only to the PHP host (Hostinger),
-# never committed to the GitHub repository because GitHub Pages publishes
-# everything on main as static files (no PHP execution).
-request.php

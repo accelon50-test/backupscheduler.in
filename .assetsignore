@@ -5,6 +5,7 @@
 .wrangler/
 README.md
 wrangler.jsonc
+_config.yml
 downloads/
 # PHP form endpoint and private request data exist only on the PHP host
 # (Hostinger). Never mirror their source or runtime data to static hosts.

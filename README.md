@@ -149,16 +149,19 @@ desktop mail client.
   beside the web root, or `.bs-private` denied by `.htaccess`), and the
   response returns a one-click `mailto:` fallback when mail delivery fails.
 - Health check: `GET https://backupscheduler.in/request.php?ping=1`.
-- `request.php`, `.bs-private/` and `bs-private/` are PHP-host-only: they are
-  excluded from Cloudflare Workers / GitHub Pages by `.assetsignore` and
-  `.gitignore` and must never be mirrored to a static host.
+- `request.php` is executed only on the PHP host (Hostinger). The static
+  mirrors never serve it: Cloudflare Workers excludes `*.php` via
+  `.assetsignore`, GitHub Pages excludes it via `_config.yml`, and private
+  runtime data (`.bs-private/`, `bs-private/`) is in `.gitignore` and
+  `.assetsignore`.
 
 ## Publish
 
 Deploy the website source files to the static host. `downloads/` is not needed
 for the Cloudflare / GitHub deployment because the installers are served from
-GitHub Releases. `request.php` is deployed only to the PHP host
-(`backupscheduler.in` on Hostinger); the static mirrors omit it. Open `index.html` directly for a local preview, or serve it:
+GitHub Releases. The PHP host (`backupscheduler.in` on Hostinger) pulls the same
+`main` branch and executes `request.php` there; the static mirrors omit it via
+`.assetsignore` (Workers) and `_config.yml` (GitHub Pages). Open `index.html` directly for a local preview, or serve it:
 
 ```bat
 cd website
@@ -245,7 +248,7 @@ server {
 5. Check the edition table on `licensing.html` if your licence levels change.
 6. Deploy `request.php` to the PHP host (Hostinger) and check
    `https://backupscheduler.in/request.php?ping=1` returns
-   `"ok":true,"mail":true`. Keep it out of static mirrors. Confirm that
+   `"ok":true,"mail":true`. Confirm that
    `sales@backupscheduler.in` and `support@backupscheduler.in` accept the
    messages and that the protected `bs-private` folder is writable.
 7. Keep the licence key generator and private seed off the web server that hosts
