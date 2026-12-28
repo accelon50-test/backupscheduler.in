@@ -10,8 +10,12 @@ Static, self-contained site (no build step, no external fonts, scripts or CDNs).
 | `about.html` | About us, values, team and contact details |
 | `licensing.html` | Licensing model, editions, activation steps, FAQ and licence request form |
 | `styles.css` | Shared dark theme and responsive layout |
-| `app.js` | Mobile navigation, footer year, active link, licence request mailto |
-| GitHub Releases (`v5.25`) | `BackupScheduler_Setup.exe` and `BackupScheduler_Setup.zip` served by the download buttons and in-app updater |
+| `app.js` | Mobile navigation, footer year, active link, licence request form (POST to `request.php`, one-click `mailto:` fallback) |
+| `request.php` | PHP 8 licence request endpoint: validates the form, e-mails sales@ and support@, keeps a protected JSON copy, rate limits by IP and globally |
+| `terms.html` | General website/product terms (downloads, evaluation, licensing, contact) |
+| `agent-tools.js`, `agent-data.json`, `index.md`, `llms.txt`, `robots.txt`, `sitemap.xml` | Read-only public product information for agents and crawlers (no licence submission) |
+| `og-cover.png`, `apple-touch-icon.png` | Social preview image (1200x630) and home-screen icon |
+| GitHub Releases (`v5.26`) | `BackupScheduler_Setup.exe` and `BackupScheduler_Setup.zip` served by the download buttons and in-app updater |
 
 ## Download package
 
@@ -45,16 +49,16 @@ release assets:
 # 2. stage canonical asset names (no version suffix)
 $stage = Join-Path $env:TEMP "bs-release"
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
-Copy-Item .\BackupScheduler_Setup_5.25.exe "$stage\BackupScheduler_Setup.exe" -Force
+Copy-Item .\BackupScheduler_Setup_5.26.exe "$stage\BackupScheduler_Setup.exe" -Force
 Copy-Item .\README.txt "$stage\README.txt" -Force
 Compress-Archive -Path "$stage\BackupScheduler_Setup.exe", "$stage\README.txt" `
   -DestinationPath "$stage\BackupScheduler_Setup.zip" -Force
 
 # 3. create or refresh the GitHub release assets
-gh release create v5.25 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
-  --repo accelon50-test/backupscheduler.in --title "Backup Scheduler 5.25"
+gh release create v5.26 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
+  --repo accelon50-test/backupscheduler.in --title "Backup Scheduler 5.26"
 # For an existing release:
-gh release upload v5.25 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
+gh release upload v5.26 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
   --repo accelon50-test/backupscheduler.in --clobber
 
 # 4. update the sizes and SHA-256 values shown on index.html and version.json
@@ -62,10 +66,10 @@ Get-FileHash "$stage\BackupScheduler_Setup.exe" -Algorithm SHA256
 Get-FileHash "$stage\BackupScheduler_Setup.zip" -Algorithm SHA256
 ```
 
-Current installer: 42.1 MB, SHA-256
-`302D759C23C0FBF52A52EBD965368AE3F7A637D235879B9B64DEBC41558EC2AB`.
-ZIP: 41.6 MB, SHA-256
-`170A6002DCEE30C98F048B3D0E017CB84F5C722B130379C9810C5C9B8B0639E9`.
+Current installer: 42.2 MB, SHA-256
+`FE762585DC41CBB1BC71A3533012A96303416ECE2A61D799C7ABE48076A5D0FF`.
+ZIP: 41.7 MB, SHA-256
+`66235BA9B427E7F2F5A974A33591CD6398E64C26181A5745B8DD35C23C0E861D`.
 
 ## In-app updates
 
@@ -74,12 +78,12 @@ It is served with the website at `https://backupscheduler.in/version.json`:
 
 ```json
 {
-  "version": "5.25",
-  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.25/BackupScheduler_Setup.exe",
-  "sha256": "302D759C23C0FBF52A52EBD965368AE3F7A637D235879B9B64DEBC41558EC2AB",
-  "size": 44155328,
-  "published": "2026-12-27",
-  "notes": ["Backup Scheduler 5.25 is the current release."]
+  "version": "5.26",
+  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.26/BackupScheduler_Setup.exe",
+  "sha256": "FE762585DC41CBB1BC71A3533012A96303416ECE2A61D799C7ABE48076A5D0FF",
+  "size": 44279297,
+  "published": "2026-12-28",
+  "notes": ["Backup Scheduler 5.26 is the current release."]
 }
 ```
 
@@ -107,8 +111,16 @@ The evaluation is enforced by the application, not by the website:
 
 - It starts the **first time the app is launched**, not when the installer is downloaded.
 - It runs for **15 days** (`TRIAL_DAYS = 15` in the licensing layer).
-- The start date is stored machine-wide in `HKLM\Software\BackupScheduler`
-  (value `Trial`) and `C:\ProgramData\BackupScheduler\trial.dat`.
+- Since 5.26 the record is encrypted and authenticated: a machine-scoped
+  Windows DPAPI container (with a keyed-HMAC stream fallback) stored in
+  `C:\ProgramData\BackupScheduler\trial.dat` plus a hidden system copy
+  `.trial.dat`, an app-data copy and HKCU/HKLM `Software\BackupScheduler`
+  values, together with a signed `state.json` last-seen date and hidden
+  markers. Editing, deleting or rolling back any of these does not extend or
+  restart the evaluation.
+- Trial records written by 5.25 and earlier (`YYYY-MM-DD|HMAC`) are migrated
+  with their original start date, so an expired trial stays expired and an
+  active trial keeps its remaining days.
 - Uninstalling and reinstalling does **not** reset it, because both records
   survive the uninstall.
 - No account, key or internet connection is needed during the evaluation.
@@ -119,11 +131,34 @@ The installer asks whether to launch the app at the end; accepting starts the
 trial immediately. If the user declines, the trial starts on the first manual
 launch.
 
+## Licence request endpoint (`request.php`)
+
+`licensing.html#request` posts the request form to the same-origin
+`request.php` (PHP 8, `mail()`), so visitors do not need Outlook or any
+desktop mail client.
+
+- Fields: Machine ID, edition (Standard / Enterprise / Enterprise Pro), term
+  (1 month or longer: 30 / 90 / 180 / 365 / 730 / 1095 days), contact name,
+  required phone, contact e-mail and optional notes.
+- Spam protection: hidden honeypot field `website`, minimum form fill time
+  (`form_started`), same-origin check, per-IP rate limit (5 per 15 minutes)
+  and a global limit (60 per hour).
+- Delivery: one plain-text message each to `sales@backupscheduler.in` and
+  `support@backupscheduler.in` with Reply-To set to the visitor; the details
+  are also saved as a JSON copy under a protected folder (`bs-private`
+  beside the web root, or `.bs-private` denied by `.htaccess`), and the
+  response returns a one-click `mailto:` fallback when mail delivery fails.
+- Health check: `GET https://backupscheduler.in/request.php?ping=1`.
+- `request.php`, `.bs-private/` and `bs-private/` are PHP-host-only: they are
+  excluded from Cloudflare Workers / GitHub Pages by `.assetsignore` and
+  `.gitignore` and must never be mirrored to a static host.
+
 ## Publish
 
 Deploy the website source files to the static host. `downloads/` is not needed
 for the Cloudflare / GitHub deployment because the installers are served from
-GitHub Releases. Open `index.html` directly for a local preview, or serve it:
+GitHub Releases. `request.php` is deployed only to the PHP host
+(`backupscheduler.in` on Hostinger); the static mirrors omit it. Open `index.html` directly for a local preview, or serve it:
 
 ```bat
 cd website
@@ -187,7 +222,7 @@ server {
 - Custom domain: `backupscheduler.in` (point DNS/CNAME to the chosen host and
   enable HTTPS).
 - The download buttons use the stable `releases/latest/download/` URLs, and
-  `version.json` points its `url` at the matching `v5.25` release asset.
+  `version.json` points its `url` at the matching `v5.26` release asset.
 
 ### Azure Static Web Apps / S3 + CloudFront
 
@@ -208,10 +243,11 @@ server {
 4. Update the versions, sizes and SHA-256 values in `index.html`, `version.json`
    and the GitHub release assets after each app build.
 5. Check the edition table on `licensing.html` if your licence levels change.
-6. The request form only builds a `mailto:` link addressed to
-   `sales@backupscheduler.in` and `support@backupscheduler.in` — it does not post to a server.
-   If you want a hosted form, point it at your own endpoint and keep the same
-   fields (Machine ID, edition, term from 1 month, contact name, required phone, contact e-mail).
+6. Deploy `request.php` to the PHP host (Hostinger) and check
+   `https://backupscheduler.in/request.php?ping=1` returns
+   `"ok":true,"mail":true`. Keep it out of static mirrors. Confirm that
+   `sales@backupscheduler.in` and `support@backupscheduler.in` accept the
+   messages and that the protected `bs-private` folder is writable.
 7. Keep the licence key generator and private seed off the web server that hosts
    this public site. See `../LICENCE_KEYGEN.md`.
 8. Serve the site over HTTPS; the download is an executable.

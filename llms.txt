@@ -1,0 +1,23 @@
+# Backup Scheduler
+
+Backup Scheduler is Windows backup software for files, virtual machines and databases, with scheduled backups to local folders, authenticated NAS shares, AWS S3 and Azure Blob. A 15-day evaluation starts on first launch; paid licences use offline signed keys bound to a Machine ID and expiry date.
+
+## Public pages
+
+- [Homepage](https://backupscheduler.in/): Product overview.
+- [Features](https://backupscheduler.in/#features): Files, Hyper-V, VMware vSphere, Proxmox VE, SQL Server, SAP HANA, PostgreSQL, MySQL/MariaDB and MongoDB; scheduling, verification and alerts.
+- [Storage](https://backupscheduler.in/#storage): Local/network folders, NAS/SMB, AWS S3 and Azure Blob.
+- [Editions](https://backupscheduler.in/#editions): Evaluation, Standard (₹999 INR), Enterprise (₹1,999 INR) and Enterprise Pro (on request). Listed prices do not specify a billing period.
+- [Licensing](https://backupscheduler.in/licensing.html): Edition limits, offline activation, FAQ and a licence request form that submits directly to sales@ and support@ without needing a mail client.
+- [About](https://backupscheduler.in/about.html): Product background and team.
+- [Contact](https://backupscheduler.in/about.html#contact): sales@backupscheduler.in and support@backupscheduler.in; Monday–Friday, 09:00–18:00 IST.
+- [Download](https://backupscheduler.in/#download): Version 5.26 Windows 64-bit installer and ZIP, hosted on the existing GitHub project releases.
+- [General website/product terms](https://backupscheduler.in/terms.html): Summary of downloads, evaluation, licensing and contact practices; not bespoke contractual terms or legal guarantees.
+
+## Agent access
+
+- [Homepage Markdown](https://backupscheduler.in/index.md): Readable alternate; also available at the homepage with `Accept: text/markdown`.
+- [Public product data](https://backupscheduler.in/agent-data.json): Read-only edition and workload information.
+- [MCP server card](https://backupscheduler.in/.well-known/mcp/server-card.json): Describes the read-only JSON-RPC MCP endpoint at `/mcp` (POST). Supports initialization, tool listing and the `get_backup_scheduler_editions` tool. No licence submission or automatic downloads.
+
+On browsers exposing `navigator.modelContext.registerTool`, the pages register the same read-only product-information tool on load. Other browsers retain normal website behavior.

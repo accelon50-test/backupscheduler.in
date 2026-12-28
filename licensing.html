@@ -7,7 +7,7 @@
   <meta name="description" content="How Backup Scheduler licensing works: offline signed keys bound to a Machine ID, editions, activation steps and frequently asked questions.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://backupscheduler.in/licensing.html">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5.26">
 </head>
 <body>
 
@@ -204,17 +204,23 @@
               <div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12.5 4.4 4.4L19 7.4"/></svg></span><div><strong>Typical turnaround</strong><small>One business day for Standard and Enterprise requests; Enterprise Pro terms are quoted on request.</small></div></div>
             </div>
           </div>
-          <form id="licence-form" class="panel" style="display:grid;gap:12px">
+          <form id="licence-form" class="panel" action="request.php" method="post" novalidate style="display:grid;gap:12px;position:relative">
+            <input type="hidden" name="form_started" id="form-started" value="">
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
             <label class="tiny muted" for="mid">Machine ID</label>
-            <input id="mid" name="machine_id" required placeholder="XXXX-XXXX-XXXX-XXXX"
+            <input id="mid" name="machine_id" required placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="24"
               style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px;font-family:Consolas,monospace;letter-spacing:.08em;text-transform:uppercase">
 
             <label class="tiny muted" for="edition">Edition</label>
             <select id="edition" name="edition"
               style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
-              <option>Standard — files, Hyper-V &amp; databases</option>
-              <option selected>Enterprise — adds VMware &amp; Proxmox</option>
-              <option>Enterprise Pro — custom pricing &amp; terms</option>
+              <option value="Standard">Standard — files, Hyper-V &amp; databases</option>
+              <option value="Enterprise" selected>Enterprise — adds VMware &amp; Proxmox</option>
+              <option value="Enterprise Pro">Enterprise Pro — custom pricing &amp; terms</option>
             </select>
 
             <label class="tiny muted" for="term">Term</label>
@@ -237,11 +243,17 @@
               style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
 
             <label class="tiny muted" for="email">Your e-mail</label>
-            <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@company.com"
+            <input id="email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="you@company.com"
               style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
 
-            <button class="btn btn-primary" type="submit" style="margin-top:4px">Create request e-mail</button>
-            <p class="tiny muted" style="margin:0">This opens your mail client with the details filled in. Nothing is sent to a server from this page.</p>
+            <label class="tiny muted" for="notes">Notes <span style="color:var(--muted-2)">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3" maxlength="2000" placeholder="Number of servers, preferred start date, purchase order reference…"
+              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px;resize:vertical;font:inherit"></textarea>
+
+            <button class="btn btn-primary" id="licence-submit" type="submit" style="margin-top:4px">Send licence request</button>
+            <p class="tiny muted" style="margin:0">Your request is sent directly to our sales and support team — no e-mail app needed. Typical reply time is one business day; Enterprise Pro terms are quoted on request.</p>
+            <p class="tiny muted" style="margin:0">We use these details only to prepare your signed licence key and respond to this request.</p>
+            <div id="licence-status" class="form-status" role="status" aria-live="polite" hidden></div>
             <p class="tiny" style="margin:0;color:var(--muted)">Prefer e-mail? <a href="mailto:sales@backupscheduler.in">sales@backupscheduler.in</a> or <a href="mailto:support@backupscheduler.in">support@backupscheduler.in</a></p>
           </form>
         </div>
@@ -275,6 +287,7 @@
         <a href="about.html">About us</a>
         <a href="about.html#contact">Contact</a>
         <a href="licensing.html">Licensing</a>
+        <a href="terms.html">General terms</a>
       </div>
       <div>
         <h4>Support</h4>
@@ -291,6 +304,7 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=5.26"></script>
+<script src="agent-tools.js?v=5.26"></script>
 </body>
 </html>

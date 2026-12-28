@@ -312,6 +312,15 @@ td strong { color: var(--text); }
 .mt-24 { margin-top: 24px; }
 .mt-40 { margin-top: 40px; }
 
+/* licence request form */
+.hp-field { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.form-status { display: grid; gap: 8px; padding: 11px 13px; border-radius: 9px; border: 1px solid var(--line); font-size: 12.5px; line-height: 1.55; }
+.form-status[hidden] { display: none; }
+.form-status.ok { color: #b9f3dc; background: rgba(47,211,154,.09); border-color: rgba(47,211,154,.32); }
+.form-status.err { color: #ffc4c5; background: rgba(242,104,107,.09); border-color: rgba(242,104,107,.32); }
+.form-status-fallback { display: block; }
+.form-status a { color: #a9c8ff; text-decoration: underline; text-underline-offset: 2px; }
+
 @media (max-width: 960px) {
   .hero-grid, .split { grid-template-columns: 1fr; gap: 40px; }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }

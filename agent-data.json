@@ -1,0 +1,15 @@
+{
+  "name": "Backup Scheduler",
+  "version": "5.26",
+  "source": "https://backupscheduler.in/licensing.html#editions",
+  "workloads": ["Files and folders", "Hyper-V", "SQL Server", "VMware vSphere", "Proxmox VE VMs and containers", "SAP HANA", "PostgreSQL", "MySQL/MariaDB", "MongoDB"],
+  "storage": ["Local and network folders", "Authenticated NAS/SMB shares", "AWS S3", "Azure Blob"],
+  "editions": [
+    {"name": "Evaluation", "price": "Free for 15 days", "includes": "All backup types and storage targets; starts on first launch"},
+    {"name": "Standard", "price": "₹999", "currency": "INR", "includes": "Files, Hyper-V, SQL Server, SAP HANA, PostgreSQL, MySQL/MariaDB, MongoDB", "jobs": 50, "protectedTB": 10, "support": "Email support"},
+    {"name": "Enterprise", "price": "₹1,999", "currency": "INR", "includes": "Everything in Standard plus VMware vSphere and Proxmox VE", "jobs": 250, "protectedTB": 50, "support": "Priority support"},
+    {"name": "Enterprise Pro", "price": "Contact us", "includes": "Everything in Enterprise with custom pricing and terms", "jobs": 250, "protectedTB": 50, "support": "Priority support + custom terms"}
+  ],
+  "licensing": "Offline signed keys bound to one Machine ID and an expiry date. Enterprise Pro pricing and terms are provided on request. See the licensing page for licence terms; listed prices do not specify a billing period.",
+  "contact": {"sales": "sales@backupscheduler.in", "support": "support@backupscheduler.in"}
+}
