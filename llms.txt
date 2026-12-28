@@ -4,7 +4,10 @@ Backup Scheduler is Windows backup software for files, virtual machines and data
 
 ## Public pages
 
-- [Homepage](https://backupscheduler.in/): Product overview.
+- [Homepage](https://backupscheduler.in/): Windows Server, VM & Database Backups That Verify Themselves — product overview.
+- [Solutions](https://backupscheduler.in/solutions/hyper-v-vmware-proxmox-backup.html): Hyper-V, VMware, Proxmox VE; database backup; offline/air-gapped backup; S3, Azure Blob and NAS backup.
+- [Documentation](https://backupscheduler.in/documentation.html): Install, first job, storage, scheduling, verification, alerts and troubleshooting.
+- [Release notes](https://backupscheduler.in/release-notes.html): Version history, current release 5.27.
 - [Features](https://backupscheduler.in/#features): Files, Hyper-V, VMware vSphere, Proxmox VE, SQL Server, SAP HANA, PostgreSQL, MySQL/MariaDB and MongoDB; scheduling, verification and alerts.
 - [Storage](https://backupscheduler.in/#storage): Local/network folders, NAS/SMB, AWS S3 and Azure Blob.
 - [Editions](https://backupscheduler.in/#editions): Evaluation, Standard (₹999 INR), Enterprise (₹1,999 INR) and Enterprise Pro (on request). Listed prices do not specify a billing period.

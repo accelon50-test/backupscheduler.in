@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Server Backup to AWS S3, Azure Blob &amp; NAS — Backup Scheduler</title>
+  <meta name="description" content="Windows Server backup to AWS S3 and Azure Blob, plus authenticated SMB NAS shares. Signed uploads without extra SDKs, net use authentication and WhatsApp/SMTP alerts.">
+  <link rel="canonical" href="https://backupscheduler.in/solutions/s3-azure-nas-backup.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=5.27">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Backup Scheduler",
+        "operatingSystem": "Windows 10/11; Windows Server 2016, 2019, 2022, 2025 (64-bit)",
+        "applicationCategory": "UtilitiesApplication",
+        "url": "https://backupscheduler.in/",
+        "offers": [
+          {"@type": "Offer", "name": "15-day Evaluation", "price": "0", "priceCurrency": "INR"},
+          {"@type": "Offer", "name": "Standard", "price": "999", "priceCurrency": "INR"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.4v5.2c0 4.3 3.1 8.1 7.5 9.4 4.4-1.3 7.5-5.1 7.5-9.4V6.4L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/></svg>
+        </span>
+        <span>Backup Scheduler<small>Data protection</small></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html#features">Features</a>
+        <a class="active" href="../index.html#solutions">Solutions</a>
+        <a href="../licensing.html">Licensing</a>
+        <a href="../documentation.html">Documentation</a>
+        <a href="../about.html">About us</a>
+        <a href="../index.html#download">Download</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="../licensing.html#request">Get a licence</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about-hero">
+    <div class="wrap">
+      <span class="eyebrow">Cloud &amp; NAS backup</span>
+      <h1>Windows Server backup to AWS S3, Azure Blob and NAS</h1>
+      <p>
+        Send scheduled Windows backups to AWS S3, Azure Blob containers or authenticated SMB NAS shares.
+        Uploads are signed directly against the storage REST APIs, so no extra SDK is required.
+      </p>
+      <div class="hero-actions" style="margin-top:24px">
+        <a class="btn btn-primary" href="https://github.com/accelon50-test/backupscheduler.in/releases/latest/download/BackupScheduler_Setup.exe" download>Download free 15-day trial</a>
+        <a class="btn btn-ghost" href="../licensing.html#request">Request a licence</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="ico amber"></span>
+          <h3>AWS S3</h3>
+          <p>Bucket, region, access key ID and secret key, with an optional prefix and S3-compatible endpoint. Signed uploads with no extra SDK.</p>
+        </article>
+        <article class="card">
+          <span class="ico blue"></span>
+          <h3>Azure Blob</h3>
+          <p>Storage account, container and access key or SAS token, with an optional prefix and endpoint. Uploads use the Azure REST API.</p>
+        </article>
+        <article class="card">
+          <span class="ico green"></span>
+          <h3>Authenticated SMB NAS</h3>
+          <p>UNC path, username, domain and password. The console authenticates with <code>net use</code> before each backup and leaves your existing sessions alone.</p>
+        </article>
+      </div>
+      <div class="callout mt-40">
+        <span class="ico"></span>
+        <div>
+          <h3>Alerts that reach people</h3>
+          <p>Start, success and failure notifications go to email (SMTP) and WhatsApp Cloud API, with a delivery log and test send.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Add cloud storage in minutes</h2>
+        <p>Add a destination, use Test connection, attach it to a job and verify the run — all inside the 15-day evaluation.</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-primary" href="https://github.com/accelon50-test/backupscheduler.in/releases/latest/download/BackupScheduler_Setup.exe" download>Download free trial</a>
+          <a class="btn btn-ghost" href="../index.html#storage">See storage targets</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Backup Scheduler. All rights reserved.</span>
+      <span><a href="../index.html">Home</a> · <a href="../documentation.html">Documentation</a> · <a href="../release-notes.html">Release notes</a> · <a href="../terms.html">General terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../app.js?v=5.27"></script>
+</body>
+</html>

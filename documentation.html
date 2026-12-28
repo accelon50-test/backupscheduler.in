@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — Backup Scheduler</title>
+  <meta name="description" content="Backup Scheduler documentation: install, sign in, add storage, create jobs, scheduling, run verification, alerts, licensing and troubleshooting.">
+  <link rel="canonical" href="https://backupscheduler.in/documentation.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=5.27">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.4v5.2c0 4.3 3.1 8.1 7.5 9.4 4.4-1.3 7.5-5.1 7.5-9.4V6.4L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/></svg>
+        </span>
+        <span>Backup Scheduler<small>Data protection</small></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#solutions">Solutions</a>
+        <a href="licensing.html">Licensing</a>
+        <a class="active" href="documentation.html">Documentation</a>
+        <a href="about.html">About us</a>
+        <a href="index.html#download">Download</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="licensing.html#request">Get a licence</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="about-hero">
+    <div class="wrap">
+      <span class="eyebrow">Documentation</span>
+      <h1>Getting started with Backup Scheduler</h1>
+      <p>Install the console, connect storage, create jobs and verify your first backup. Current version: 5.27.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="max-width:820px">
+      <h2>1. Install and sign in</h2>
+      <p class="muted">Run <code>BackupScheduler_Setup.exe</code> as an administrator on Windows 10/11 or Windows Server 2016–2025 (64-bit). The installer adds a Desktop icon and a Start Menu shortcut. Sign in with the default administrator account and change the password immediately.</p>
+
+      <h2 class="mt-40">2. Start the evaluation</h2>
+      <p class="muted">The 15-day evaluation starts the first time you launch the app. No account, licence key or internet connection is required. To continue after evaluation, see <a href="licensing.html">Licensing</a>.</p>
+
+      <h2 class="mt-40">3. Add a storage target</h2>
+      <p class="muted">Choose local or network folder, authenticated NAS (SMB), AWS S3 or Azure Blob. Enter the credentials and use <em>Test connection</em> before attaching the target to a job. Passwords and secret keys are encrypted with Windows DPAPI.</p>
+
+      <h2 class="mt-40">4. Create a backup job</h2>
+      <p class="muted">Select the workload (files, Hyper-V, VMware vSphere, Proxmox VE, SQL Server, SAP HANA, PostgreSQL, MySQL/MariaDB or MongoDB), the source, one or more destinations and a schedule. Use <em>Test connection</em> and <em>Discover</em> where the workload supports them.</p>
+
+      <h2 class="mt-40">5. Scheduling</h2>
+      <p class="muted">Use interval or weekly schedules, choose separate full-backup days, pause or resume jobs and preview the next run. Manual runs are available while the evaluation or licence is active.</p>
+
+      <h2 class="mt-40">6. Verify runs</h2>
+      <p class="muted">Each execution records duration, data written, file count, trigger and result in <em>Run History</em>. Failed runs can be retried. Double-click a run to open the full log. Live progress is shown while a job is running.</p>
+
+      <h2 class="mt-40">7. Alerts</h2>
+      <p class="muted">Route start, success and failure events to email (SMTP) or WhatsApp Cloud API. Use <em>Test send</em> and check the delivery log to confirm delivery.</p>
+
+      <h2 class="mt-40">8. Licence activation</h2>
+      <p class="muted">Copy the Machine ID from <em>Settings → License</em> and request a licence. Load the signed key file offline to activate. See <a href="licensing.html#activate">Activate a key</a> and the <a href="licensing.html#faq">Licence FAQ</a>.</p>
+
+      <h2 class="mt-40">Troubleshooting</h2>
+      <p class="muted">If a run fails, open Run History, then the full log for the job. Common causes are an offline share, expired NAS or cloud credentials, or a missing database client tool on the server. Contact <a href="mailto:support@backupscheduler.in">support@backupscheduler.in</a> with the log excerpt if you need help.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Backup Scheduler. All rights reserved.</span>
+      <span><a href="index.html">Home</a> · <a href="release-notes.html">Release notes</a> · <a href="terms.html">General terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js?v=5.27"></script>
+</body>
+</html>
