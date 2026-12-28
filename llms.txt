@@ -7,14 +7,14 @@ Backup Scheduler is Windows backup software for files, virtual machines and data
 - [Homepage](https://backupscheduler.in/): Windows Server, VM & Database Backups That Verify Themselves — product overview.
 - [Solutions](https://backupscheduler.in/solutions/hyper-v-vmware-proxmox-backup.html): Hyper-V, VMware, Proxmox VE; database backup; offline/air-gapped backup; S3, Azure Blob and NAS backup.
 - [Documentation](https://backupscheduler.in/documentation.html): Install, first job, storage, scheduling, verification, alerts and troubleshooting.
-- [Release notes](https://backupscheduler.in/release-notes.html): Version history, current release 5.28.
+- [Release notes](https://backupscheduler.in/release-notes.html): Version history, current release 5.29.
 - [Features](https://backupscheduler.in/#features): Files, Hyper-V, VMware vSphere, Proxmox VE, SQL Server, SAP HANA, PostgreSQL, MySQL/MariaDB and MongoDB; scheduling, verification and alerts.
 - [Storage](https://backupscheduler.in/#storage): Local/network folders, NAS/SMB, AWS S3 and Azure Blob.
 - [Editions](https://backupscheduler.in/#editions): Evaluation, Standard (₹999 INR), Enterprise (₹1,999 INR) and Enterprise Pro (on request). Listed prices do not specify a billing period.
 - [Licensing](https://backupscheduler.in/licensing.html): Edition limits, offline activation, FAQ and a licence request form that submits directly to sales@ and support@ without needing a mail client.
 - [About](https://backupscheduler.in/about.html): Product background and team.
 - [Contact](https://backupscheduler.in/about.html#contact): sales@backupscheduler.in and support@backupscheduler.in; Monday–Friday, 09:00–18:00 IST.
-- [Download](https://backupscheduler.in/#download): Version 5.28 Windows 64-bit installer and ZIP, hosted on the existing GitHub project releases.
+- [Download](https://backupscheduler.in/#download): Version 5.29 Windows 64-bit installer and ZIP, hosted on the existing GitHub project releases.
 - [General website/product terms](https://backupscheduler.in/terms.html): Summary of downloads, evaluation, licensing and contact practices; not bespoke contractual terms or legal guarantees.
 
 ## Agent access

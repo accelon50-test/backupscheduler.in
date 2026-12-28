@@ -1,13 +1,13 @@
 {
-  "version": "5.28",
-  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.28/BackupScheduler_Setup.exe",
-  "sha256": "21D023B38FA852268713471D4225C08C5EE4ED8116A4E5B5FAAACACD66E261AC",
-  "size": 44281351,
+  "version": "5.29",
+  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.29/BackupScheduler_Setup.exe",
+  "sha256": "13B9BE1D2AE9F01501FADEAE75E81201EAD654CE038B4E207EB67B9860CE3F57",
+  "size": 44282672,
   "published": "2026-12-28",
   "notes": [
-    "The legacy Backup Scheduler - License popup window no longer opens over the console at startup or during the 15-minute licence check.",
-    "When the evaluation has ended or a licence has expired, the console opens normally and shows the licence status and activation page in the web interface; backups stay blocked until a valid key is activated.",
-    "The background licence check no longer brings the console window to the front or reopens it every 15 minutes.",
-    "Includes all 5.27 background update, fixed update source and auto-refresh changes."
+    "Licence activation and \"Load key file\" no longer fail with \"Permission denied\" when C:\\ProgramData\\BackupScheduler\\license.key is read-only for the signed-in Windows account.",
+    "If ProgramData is not writable, the activated key is saved in the user's profile; licence status, backups and updates read it from there.",
+    "Deactivating a licence clears every saved copy of the key.",
+    "Includes all 5.28 changes: the legacy licence popup is gone and the console opens normally when the licence has expired."
   ]
 }
