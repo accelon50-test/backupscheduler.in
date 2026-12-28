@@ -1,13 +1,13 @@
 {
-  "version": "5.27",
-  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.27/BackupScheduler_Setup.exe",
-  "sha256": "706F01A06AB0BA3738787FEC5F06D17276EB5E07B89313F87514A6835FA72D2F",
-  "size": 44279837,
+  "version": "5.28",
+  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.28/BackupScheduler_Setup.exe",
+  "sha256": "21D023B38FA852268713471D4225C08C5EE4ED8116A4E5B5FAAACACD66E261AC",
+  "size": 44281351,
   "published": "2026-12-28",
   "notes": [
-    "The update manifest source is now fixed in the backend (https://backupscheduler.in/version.json, with read-only mirror fallbacks); the editable Update source (manifest URL) setting has been removed from the License page.",
-    "The dashboard header no longer has Update or Check for updates buttons. The app checks for a newer release automatically in the background shortly after startup and every 6 hours, and shows an Update badge on License when one is available.",
-    "Background auto-refresh keeps the open page, sidebar health and update status current every 10 seconds, and refreshes immediately when the window returns to the foreground.",
-    "Includes all 5.26 live progress, interrupted-run recovery, full log viewer, Explorer-style folder browser and encrypted evaluation changes."
+    "The legacy Backup Scheduler - License popup window no longer opens over the console at startup or during the 15-minute licence check.",
+    "When the evaluation has ended or a licence has expired, the console opens normally and shows the licence status and activation page in the web interface; backups stay blocked until a valid key is activated.",
+    "The background licence check no longer brings the console window to the front or reopens it every 15 minutes.",
+    "Includes all 5.27 background update, fixed update source and auto-refresh changes."
   ]
 }
