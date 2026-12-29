@@ -1,13 +1,13 @@
 {
-  "version": "5.30",
-  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.30/BackupScheduler_Setup.exe",
-  "sha256": "5C760AF7E0EEECC6513A6EE19A5737CD6DFE5B0AC73DD2787E2F4418513C85DE",
-  "size": 44287783,
+  "version": "5.31",
+  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.31/BackupScheduler_Setup.exe",
+  "sha256": "DC67575F365D3C73BBED332DA83A7418976DCD499F5AABF7AC2ACF820454A0CA",
+  "size": 44289960,
   "published": "2026-12-29",
   "notes": [
-    "Source and destination Browse buttons now open the native Windows Explorer folder chooser on the Backup Scheduler computer, with Explorer's navigation pane and New folder button so folders can be created while choosing a path.",
-    "Remote / LAN consoles keep the built-in folder browser, which now has a New folder action and refreshes silently while open without reloading the page or losing typed input.",
-    "Software updates now show a live download percentage, progress bar, downloaded / total size and speed, followed by SHA-256 verification and Installing steps.",
-    "Includes all 5.29 changes: licence activation succeeds when ProgramData is read-only by falling back to the user profile."
+    "The folder icon on a backup job row now opens the destination folder directly in Windows Explorer, in front of the console, with no popup or message to dismiss.",
+    "Explorer is started explicitly, so a broken or custom folder association can no longer show an \"open with\" chooser instead of Explorer. A destination folder that does not exist yet is created and opened.",
+    "NAS / SMB destinations are signed in with their saved credentials before Explorer opens, avoiding a Windows credential prompt.",
+    "Includes all 5.30 changes: native Explorer folder chooser for Browse, silent folder-browser refresh with New folder, and live software-update download percentage with progress bar."
   ]
 }

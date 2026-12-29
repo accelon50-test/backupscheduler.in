@@ -15,7 +15,7 @@ Static, self-contained site (no build step, no external fonts, scripts or CDNs).
 | `terms.html` | General website/product terms (downloads, evaluation, licensing, contact) |
 | `agent-tools.js`, `agent-data.json`, `index.md`, `llms.txt`, `robots.txt`, `sitemap.xml` | Read-only public product information for agents and crawlers (no licence submission) |
 | `og-cover.png`, `apple-touch-icon.png` | Social preview image (1200x630) and home-screen icon |
-| GitHub Releases (`v5.30`) | `BackupScheduler_Setup.exe` and `BackupScheduler_Setup.zip` served by the download buttons and in-app updater |
+| GitHub Releases (`v5.31`) | `BackupScheduler_Setup.exe` and `BackupScheduler_Setup.zip` served by the download buttons and in-app updater |
 
 ## Download package
 
@@ -49,16 +49,16 @@ release assets:
 # 2. stage canonical asset names (no version suffix)
 $stage = Join-Path $env:TEMP "bs-release"
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
-Copy-Item .\BackupScheduler_Setup_5.30.exe "$stage\BackupScheduler_Setup.exe" -Force
+Copy-Item .\BackupScheduler_Setup_5.31.exe "$stage\BackupScheduler_Setup.exe" -Force
 Copy-Item .\README.txt "$stage\README.txt" -Force
 Compress-Archive -Path "$stage\BackupScheduler_Setup.exe", "$stage\README.txt" `
   -DestinationPath "$stage\BackupScheduler_Setup.zip" -Force
 
 # 3. create or refresh the GitHub release assets
-gh release create v5.30 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
-  --repo accelon50-test/backupscheduler.in --title "Backup Scheduler 5.30"
+gh release create v5.31 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
+  --repo accelon50-test/backupscheduler.in --title "Backup Scheduler 5.31"
 # For an existing release:
-gh release upload v5.30 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
+gh release upload v5.31 "$stage\BackupScheduler_Setup.exe" "$stage\BackupScheduler_Setup.zip" `
   --repo accelon50-test/backupscheduler.in --clobber
 
 # 4. update the sizes and SHA-256 values shown on index.html and version.json
@@ -67,9 +67,9 @@ Get-FileHash "$stage\BackupScheduler_Setup.zip" -Algorithm SHA256
 ```
 
 Current installer: 42.2 MB, SHA-256
-`5C760AF7E0EEECC6513A6EE19A5737CD6DFE5B0AC73DD2787E2F4418513C85DE`.
+`DC67575F365D3C73BBED332DA83A7418976DCD499F5AABF7AC2ACF820454A0CA`.
 ZIP: 41.8 MB, SHA-256
-`A3B8405F619917DE989077596CA57C6A015DFF78FBA6E8A91A23A12CB62E1B20`.
+`2A42988D3DCB329AC7FCBEC6871FBD221E1B6572B2C70504C554928C953A71BF`.
 
 ## In-app updates
 
@@ -81,10 +81,10 @@ in the backend. It is served with the website at
 
 ```json
 {
-  "version": "5.30",
-  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.30/BackupScheduler_Setup.exe",
-  "sha256": "5C760AF7E0EEECC6513A6EE19A5737CD6DFE5B0AC73DD2787E2F4418513C85DE",
-  "size": 44287783,
+  "version": "5.31",
+  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.31/BackupScheduler_Setup.exe",
+  "sha256": "DC67575F365D3C73BBED332DA83A7418976DCD499F5AABF7AC2ACF820454A0CA",
+  "size": 44289960,
   "published": "2026-12-29",
   "notes": ["Native Explorer folder chooser for source/destination folders with New folder and silent picker refresh.", "Live software-update download percentage and progress bar."]
 }
@@ -233,7 +233,7 @@ server {
 - Custom domain: `backupscheduler.in` (point DNS/CNAME to the chosen host and
   enable HTTPS).
 - The download buttons use the stable `releases/latest/download/` URLs, and
-  `version.json` points its `url` at the matching `v5.30` release asset.
+  `version.json` points its `url` at the matching `v5.31` release asset.
 
 ### Azure Static Web Apps / S3 + CloudFront
 
