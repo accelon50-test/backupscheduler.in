@@ -24,15 +24,15 @@ SQL Server · SAP HANA · PostgreSQL · MySQL · MongoDB
 **Cloud & NAS**
 SMB · AWS S3 · Azure Blob
 
-### Download Backup Scheduler 5.31
+### Download Backup Scheduler 5.32
 
 Windows installer (64-bit). Installs to **C:\Program Files\Backup Scheduler**, adds a **Desktop icon** and a Start Menu shortcut, and registers in Apps & features. On Windows Server 2016 / 2019, setup installs the Microsoft Edge WebView2 Runtime automatically when needed (internet connection required during setup). The ZIP contains the **same setup EXE** plus a README. The **15-day evaluation starts the first time you launch the app** — no account, no licence key, no internet connection required.
 
 [Download installer (.exe, 42.2 MB)](https://github.com/accelon50-test/backupscheduler.in/releases/latest/download/BackupScheduler_Setup.exe) [Download ZIP (41.8 MB)](https://github.com/accelon50-test/backupscheduler.in/releases/latest/download/BackupScheduler_Setup.zip)
 
-Installer SHA-256 `DC67575F365D3C73BBED332DA83A7418976DCD499F5AABF7AC2ACF820454A0CA`
+Installer SHA-256 `C9604C2B2EF6290AF5AD2705657CE5A00BB57D23D9C5AE641B37E06EC69274DC`
 
-ZIP SHA-256 `2A42988D3DCB329AC7FCBEC6871FBD221E1B6572B2C70504C554928C953A71BF` · Need a key? [Request a licence](https://backupscheduler.in/licensing.html#request)
+ZIP SHA-256 `E90F6260667FB20E9F972BC738E65506551C7979A98C9B9685859DA2F185E1B2` · Need a key? [Request a licence](https://backupscheduler.in/licensing.html#request)
 
 **Windows 10/11 · Server 2016–2025** — 64-bit, 4 GB RAM, administrator rights to install
 

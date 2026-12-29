@@ -1,13 +1,13 @@
 {
-  "version": "5.31",
-  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.31/BackupScheduler_Setup.exe",
-  "sha256": "DC67575F365D3C73BBED332DA83A7418976DCD499F5AABF7AC2ACF820454A0CA",
-  "size": 44289960,
+  "version": "5.32",
+  "url": "https://github.com/accelon50-test/backupscheduler.in/releases/download/v5.32/BackupScheduler_Setup.exe",
+  "sha256": "C9604C2B2EF6290AF5AD2705657CE5A00BB57D23D9C5AE641B37E06EC69274DC",
+  "size": 44290017,
   "published": "2026-12-29",
   "notes": [
-    "The folder icon on a backup job row now opens the destination folder directly in Windows Explorer, in front of the console, with no popup or message to dismiss.",
-    "Explorer is started explicitly, so a broken or custom folder association can no longer show an \"open with\" chooser instead of Explorer. A destination folder that does not exist yet is created and opened.",
-    "NAS / SMB destinations are signed in with their saved credentials before Explorer opens, avoiding a Windows credential prompt.",
-    "Includes all 5.30 changes: native Explorer folder chooser for Browse, silent folder-browser refresh with New folder, and live software-update download percentage with progress bar."
+    "Fixed the installer error \"DeleteFile failed; code 5. Access is denied\" that could appear while updating from inside the app when the old BackupScheduler.exe was still running or had just been reopened.",
+    "Setup now stops only the installed Backup Scheduler processes, waits for them to exit, and if the program file is still locked renames it before writing the new build, so the update completes without an error dialog.",
+    "Upgrade installs now write a Setup log (SetupLogging=yes) for diagnosis.",
+    "Includes all 5.31 changes: the folder icon on a backup job row opens the destination folder directly in Windows Explorer, in front of the console, with no popup; a missing destination folder is created and opened."
   ]
 }

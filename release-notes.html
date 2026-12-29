@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Release notes — Backup Scheduler</title>
-  <meta name="description" content="Backup Scheduler release notes and changelog, including version 5.31.">
+  <meta name="description" content="Backup Scheduler release notes and changelog, including version 5.32.">
   <link rel="canonical" href="https://backupscheduler.in/release-notes.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5.31">
+  <link rel="stylesheet" href="styles.css?v=5.32">
 </head>
 <body>
 
@@ -41,13 +41,20 @@
     <div class="wrap">
       <span class="eyebrow">Release notes</span>
       <h1>Changelog</h1>
-      <p>Version history for Backup Scheduler. The current release is 5.31.</p>
+      <p>Version history for Backup Scheduler. The current release is 5.32.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap" style="max-width:820px">
-      <h2>5.31 <span class="tiny muted">· 2026-12-29 · current</span></h2>
+      <h2>5.32 <span class="tiny muted">· 2026-12-29 · current</span></h2>
+      <ul class="muted">
+        <li>Fixed the installer error "DeleteFile failed; code 5. Access is denied" that could appear while updating from inside the app when the old BackupScheduler.exe was still running or had just been reopened.</li>
+        <li>Setup now stops only the installed Backup Scheduler processes, waits for them to exit, and if the program file is still locked renames it before writing the new build, so the update completes without an error dialog.</li>
+        <li>Includes all 5.31 changes: the folder icon on a backup job row opens the destination folder directly in Windows Explorer, brought to the front, with no popup; missing destination folders are created and opened.</li>
+      </ul>
+
+      <h2 class="mt-40">5.31</h2>
       <ul class="muted">
         <li>The folder icon on a backup job row now opens the destination folder directly in Windows Explorer, brought to the front, with no popup to dismiss.</li>
         <li>Explorer is started explicitly, so a custom or broken folder association can no longer show an "open with" chooser or other prompt instead of Explorer.</li>
@@ -111,6 +118,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=5.31"></script>
+<script src="app.js?v=5.32"></script>
 </body>
 </html>
