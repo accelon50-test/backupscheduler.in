@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Release notes — Backup Scheduler</title>
-  <meta name="description" content="Backup Scheduler release notes and changelog, including version 5.29.">
+  <meta name="description" content="Backup Scheduler release notes and changelog, including version 5.30.">
   <link rel="canonical" href="https://backupscheduler.in/release-notes.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5.29">
+  <link rel="stylesheet" href="styles.css?v=5.30">
 </head>
 <body>
 
@@ -41,13 +41,21 @@
     <div class="wrap">
       <span class="eyebrow">Release notes</span>
       <h1>Changelog</h1>
-      <p>Version history for Backup Scheduler. The current release is 5.29.</p>
+      <p>Version history for Backup Scheduler. The current release is 5.30.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap" style="max-width:820px">
-      <h2>5.29 <span class="tiny muted">· 2026-12-28 · current</span></h2>
+      <h2>5.30 <span class="tiny muted">· 2026-12-29 · current</span></h2>
+      <ul class="muted">
+        <li>The Browse buttons for source and destination folders now open the native Windows Explorer folder chooser on the Backup Scheduler computer, with Explorer's navigation pane, address bar and New folder button so folders can be created while choosing a path.</li>
+        <li>Remote / LAN consoles and headless sessions keep the built-in folder browser, which now has a New folder action and refreshes its listing silently while open without reloading the page or losing input.</li>
+        <li>Software updates show a live download percentage, progress bar, downloaded / total size and transfer speed, followed by the SHA-256 verification and Installing steps.</li>
+        <li>Includes all 5.29 changes: licence activation succeeds when ProgramData is read-only by falling back to the user profile.</li>
+      </ul>
+
+      <h2 class="mt-40">5.29</h2>
       <ul class="muted">
         <li>Licence activation and "Load key file" no longer fail with "Permission denied" when C:\ProgramData\BackupScheduler\license.key is read-only for the signed-in Windows account.</li>
         <li>If ProgramData is not writable, the activated key is saved in the user's profile; licence status, backups and upgrades read it from there.</li>
@@ -95,6 +103,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=5.29"></script>
+<script src="app.js?v=5.30"></script>
 </body>
 </html>

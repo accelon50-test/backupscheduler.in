@@ -1,6 +1,6 @@
 {
   "name": "Backup Scheduler",
-  "version": "5.29",
+  "version": "5.30",
   "source": "https://backupscheduler.in/licensing.html#editions",
   "workloads": ["Files and folders", "Hyper-V", "SQL Server", "VMware vSphere", "Proxmox VE VMs and containers", "SAP HANA", "PostgreSQL", "MySQL/MariaDB", "MongoDB"],
   "storage": ["Local and network folders", "Authenticated NAS/SMB shares", "AWS S3", "Azure Blob"],
