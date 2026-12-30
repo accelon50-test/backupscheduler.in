@@ -4,6 +4,10 @@ downloads/
 # Local certificate/key material (never commit private keys).
 certs/
 
+# Python bytecode
+__pycache__/
+*.pyc
+
 # Local OS / editor junk
 .DS_Store
 Thumbs.db
