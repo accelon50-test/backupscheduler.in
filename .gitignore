@@ -1,6 +1,9 @@
 # Installer downloads are large binary releases and are published separately.
 downloads/
 
+# Local certificate/key material (never commit private keys).
+certs/
+
 # Local OS / editor junk
 .DS_Store
 Thumbs.db
