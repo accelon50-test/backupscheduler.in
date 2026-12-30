@@ -7,7 +7,84 @@
   <meta name="description" content="How Backup Scheduler licensing works: offline signed keys bound to a Machine ID, editions, activation steps and frequently asked questions.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://backupscheduler.in/licensing.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Backup Scheduler">
+  <meta property="og:title" content="Licensing — Backup Scheduler">
+  <meta property="og:description" content="How Backup Scheduler licensing works: offline signed keys bound to a Machine ID, editions, activation steps and frequently asked questions.">
+  <meta property="og:url" content="https://backupscheduler.in/licensing.html">
+  <meta property="og:image" content="https://backupscheduler.in/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Backup Scheduler — Windows Server, VM and database backup software">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Licensing — Backup Scheduler">
+  <meta name="twitter:description" content="How Backup Scheduler licensing works: offline signed keys bound to a Machine ID, editions, activation steps and frequently asked questions.">
+  <meta name="twitter:image" content="https://backupscheduler.in/og-cover.png">
   <link rel="stylesheet" href="styles.css?v=5.32">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the app need internet access to activate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The key is verified with a public key built into the application. No licence server, DNS lookup or outbound connection is involved."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when the licence expires?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scheduled backups stop and the console shows the expired state. Existing backups, history and settings are preserved. Loading a renewed key resumes normal operation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I move a licence to another server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A key is bound to one Machine ID. If you rebuild or replace the server, send us the new Machine ID and we issue a replacement key for the remaining term."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the Machine ID calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a stable 16-character identifier derived from the Windows installation and hardware, then stored in the app database. It is not a hardware serial and contains no personal data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you collect backup metadata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The console has no telemetry and backup data goes only to the storage targets you configure. The app does check backupscheduler.in for software updates in the background; that request carries no backup data or usage metadata."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which backup types are included in each edition?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard (code 1) unlocks files and folders, Hyper-V, SQL Server, SAP HANA, PostgreSQL, MySQL/MariaDB and MongoDB. VMware vSphere and Proxmox VE require Enterprise (code 2) or Enterprise Pro (code 3). A 15-day Evaluation unlocks every backup type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run several servers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each protected machine needs its own key and Machine ID. Enterprise Pro pricing, volume terms and custom procurement are available for larger estates."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 

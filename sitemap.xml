@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://backupscheduler.in/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://backupscheduler.in/about.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://backupscheduler.in/licensing.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://backupscheduler.in/terms.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://backupscheduler.in/documentation.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://backupscheduler.in/release-notes.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://backupscheduler.in/solutions/hyper-v-vmware-proxmox-backup.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://backupscheduler.in/solutions/database-backup.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://backupscheduler.in/solutions/offline-air-gapped-backup.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://backupscheduler.in/solutions/s3-azure-nas-backup.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://backupscheduler.in/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://backupscheduler.in/about.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://backupscheduler.in/licensing.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://backupscheduler.in/terms.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://backupscheduler.in/documentation.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://backupscheduler.in/release-notes.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://backupscheduler.in/solutions/hyper-v-vmware-proxmox-backup.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://backupscheduler.in/solutions/database-backup.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://backupscheduler.in/solutions/offline-air-gapped-backup.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://backupscheduler.in/solutions/s3-azure-nas-backup.html</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

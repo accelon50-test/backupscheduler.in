@@ -163,6 +163,20 @@ desktop mail client.
   runtime data (`.bs-private/`, `bs-private/`) is in `.gitignore` and
   `.assetsignore`.
 
+## Search indexing (IndexNow)
+
+`da6b695b8569e85c22b88d9ae385c3a5.txt` at the site root is the IndexNow key
+file (the file content is the key). After deploying it to
+`backupscheduler.in`, notify Bing/Yandex instantly by opening:
+
+```
+https://www.bing.com/indexnow?url=https://backupscheduler.in/&key=da6b695b8569e85c22b88d9ae385c3a5
+```
+
+For every later content update, ping the changed URL the same way (or submit
+the sitemap in Bing Webmaster Tools). Google does not use IndexNow — submit
+the sitemap in Google Search Console instead.
+
 ## Publish
 
 Deploy the website source files to the static host. `downloads/` is not needed
