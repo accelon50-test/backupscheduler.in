@@ -7,7 +7,84 @@
   <meta name="description" content="How Backup Scheduler licensing works: offline signed keys bound to a Machine ID, editions, activation steps and frequently asked questions.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://backupscheduler.in/licensing.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Backup Scheduler">
+  <meta property="og:title" content="Licensing — Backup Scheduler">
+  <meta property="og:description" content="How Backup Scheduler licensing works: offline signed keys bound to a Machine ID, editions, activation steps and frequently asked questions.">
+  <meta property="og:url" content="https://backupscheduler.in/licensing.html">
+  <meta property="og:image" content="https://backupscheduler.in/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Backup Scheduler — Windows Server, VM and database backup software">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Licensing — Backup Scheduler">
+  <meta name="twitter:description" content="How Backup Scheduler licensing works: offline signed keys bound to a Machine ID, editions, activation steps and frequently asked questions.">
+  <meta name="twitter:image" content="https://backupscheduler.in/og-cover.png">
   <link rel="stylesheet" href="styles.css?v=5.32">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the app need internet access to activate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The key is verified with a public key built into the application. No licence server, DNS lookup or outbound connection is involved."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when the licence expires?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scheduled backups stop and the console shows the expired state. Existing backups, history and settings are preserved. Loading a renewed key resumes normal operation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I move a licence to another server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A key is bound to one Machine ID. If you rebuild or replace the server, send us the new Machine ID and we issue a replacement key for the remaining term."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the Machine ID calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a stable 16-character identifier derived from the Windows installation and hardware, then stored in the app database. It is not a hardware serial and contains no personal data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you collect backup metadata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The console has no telemetry and backup data goes only to the storage targets you configure. The app does check backupscheduler.in for software updates in the background; that request carries no backup data or usage metadata."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which backup types are included in each edition?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard (code 1) unlocks files and folders, Hyper-V, SQL Server, SAP HANA, PostgreSQL, MySQL/MariaDB and MongoDB. VMware vSphere and Proxmox VE require Enterprise (code 2) or Enterprise Pro (code 3). A 15-day Evaluation unlocks every backup type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run several servers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each protected machine needs its own key and Machine ID. Enterprise Pro pricing, volume terms and custom procurement are available for larger estates."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -213,11 +290,11 @@
 
             <label class="tiny muted" for="mid">Machine ID</label>
             <input id="mid" name="machine_id" required placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="24"
-              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px;font-family:Consolas,monospace;letter-spacing:.08em;text-transform:uppercase">
+              style="background:#ffffff;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px;font-family:Consolas,monospace;letter-spacing:.08em;text-transform:uppercase">
 
             <label class="tiny muted" for="edition">Edition</label>
             <select id="edition" name="edition"
-              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
+              style="background:#ffffff;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
               <option value="Standard">Standard — files, Hyper-V &amp; databases</option>
               <option value="Enterprise" selected>Enterprise — adds VMware &amp; Proxmox</option>
               <option value="Enterprise Pro">Enterprise Pro — custom pricing &amp; terms</option>
@@ -225,7 +302,7 @@
 
             <label class="tiny muted" for="term">Term</label>
             <select id="term" name="term"
-              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
+              style="background:#ffffff;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
               <option value="30" selected>1 month</option>
               <option value="90">3 months</option>
               <option value="180">6 months</option>
@@ -236,19 +313,19 @@
 
             <label class="tiny muted" for="contact-name">Your name</label>
             <input id="contact-name" name="contact_name" type="text" required autocomplete="name" maxlength="80" placeholder="Your full name"
-              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
+              style="background:#ffffff;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
 
             <label class="tiny muted" for="phone">Phone number <span style="color:var(--danger)">(required)</span></label>
             <input id="phone" name="phone" type="tel" required aria-required="true" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+91 98765 43210"
-              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
+              style="background:#ffffff;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
 
             <label class="tiny muted" for="email">Your e-mail</label>
             <input id="email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="you@company.com"
-              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
+              style="background:#ffffff;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px">
 
             <label class="tiny muted" for="notes">Notes <span style="color:var(--muted-2)">(optional)</span></label>
             <textarea id="notes" name="notes" rows="3" maxlength="2000" placeholder="Number of servers, preferred start date, purchase order reference…"
-              style="background:#0a111c;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px;resize:vertical;font:inherit"></textarea>
+              style="background:#ffffff;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px;resize:vertical;font:inherit"></textarea>
 
             <button class="btn btn-primary" id="licence-submit" type="submit" style="margin-top:4px">Send licence request</button>
             <p class="tiny muted" style="margin:0">Your request is sent directly to our sales and support team — no e-mail app needed. Typical reply time is one business day; Enterprise Pro terms are quoted on request.</p>
