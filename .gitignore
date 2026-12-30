@@ -19,3 +19,6 @@ Thumbs.db
 # Private request copies / rate-limit data written by request.php at runtime
 .bs-private/
 bs-private/
+
+# Local website backup archives (git history keeps the real backup)
+backups/
